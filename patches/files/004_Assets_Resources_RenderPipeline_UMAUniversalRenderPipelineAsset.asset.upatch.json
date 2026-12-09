@@ -1,0 +1,31 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Resources/RenderPipeline/UMAUniversalRenderPipelineAsset.asset",
+  "base_sha256_lf": "ff123dd800a6abd1837af1571affa914253e4cb244be243826dbd959da09efa8",
+  "target_sha256_lf": "18af83216e75c3f869f9cec2f9b3b084bd766188b6e6b1ac320f4781a72c28c9",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      25,
+      1,
+      [
+        "  m_SupportsHDR: 1"
+      ]
+    ],
+    [
+      56,
+      1,
+      [
+        "  m_SoftShadowsSupported: 1"
+      ]
+    ],
+    [
+      71,
+      1,
+      [
+        "  m_ColorGradingMode: 1"
+      ]
+    ]
+  ]
+}

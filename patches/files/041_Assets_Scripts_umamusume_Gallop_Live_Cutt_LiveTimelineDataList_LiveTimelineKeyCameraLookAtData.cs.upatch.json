@@ -1,0 +1,23 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineKeyCameraLookAtData.cs",
+  "base_sha256_lf": "f68ec9b1047152d3738911a241c05b5b861e74c4e7f049694075a6675bae5ea1",
+  "target_sha256_lf": "ffdf2c12dcd95563ff6ad352983fcdafe4bb473e466a4f7bdcbad039ee1fa4f5",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      127,
+      4,
+      [
+        "                        // In game Cutt data, Direct keys store the targeted world position in 'position'.",
+        "                        // When the targeted point coincides with the camera, LookAt would be degenerate,",
+        "                        // so fall back along camera view axis instead of causing NaN or snapping to origin.",
+        "                        if ((vector - camPos).sqrMagnitude < 1e-6f)",
+        "                        {",
+        "                            vector = camPos + Vector3.forward * 10f;",
+        "                        }"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,471 @@
+{
+  "name": "UmaYuLive Add-on & Patch Kit",
+  "addon_license": "GPL-3.0",
+  "upstream": {
+    "repository": "https://github.com/katboi01/UmaViewer",
+    "commit": "07f82e9fa08f23c1cda3a9be3045a09372eae8bb",
+    "commit_date": "2026-07-18",
+    "zip_url": "https://github.com/katboi01/UmaViewer/archive/07f82e9fa08f23c1cda3a9be3045a09372eae8bb.zip",
+    "unity_version": "2022.3.62f3",
+    "compatible_unity_versions": [
+      "2022.3.62f3",
+      "2022.3.62f1"
+    ],
+    "note": "Pinned to commit 07f82e9f (2026-07-18). Newer UmaViewer commits (such as v2.1.35 / 2026-12-02) refactor 35 patched files and are NOT compatible with this patch set."
+  },
+  "counts": {
+    "addon_files": 166,
+    "patched_files": 64,
+    "deleted_files": 101
+  },
+  "patches": [
+    {
+      "path": "Assets/CyalumeSimpleOfficialLike.shader",
+      "patch_file": "patches/files/001_Assets_CyalumeSimpleOfficialLike.shader.upatch.json",
+      "base_sha256_lf": "cc9428d0f980d3ef07544117cc2fc647b1c776cb001d1fe5614b5eaff1aec17e",
+      "target_sha256_lf": "02fe8364709b08668e91e84373bd88284719c6f9d0629826f5ec737729862cdd",
+      "op_count": 20
+    },
+    {
+      "path": "Assets/MobShadowOfficialLike.shader",
+      "patch_file": "patches/files/002_Assets_MobShadowOfficialLike.shader.upatch.json",
+      "base_sha256_lf": "f6bea25da997e522919dac36d503153a8d6d924a0c1abccf82368c324d14f1ee",
+      "target_sha256_lf": "ee99f1f94486cc528726ac909dba618df08dfcf3e97ae13f7dacd2ae1f914413",
+      "op_count": 18
+    },
+    {
+      "path": "Assets/Resources/Prefabs/Live.prefab",
+      "patch_file": "patches/files/003_Assets_Resources_Prefabs_Live.prefab.upatch.json",
+      "base_sha256_lf": "def5c414ac0ba536195d43da6fa2cf17123318b14cf28e52b0d5efe2d0dccd50",
+      "target_sha256_lf": "331be087736402908a7e5d20aeb1b401759d297a67d39e534ec22b3729fbc324",
+      "op_count": 8
+    },
+    {
+      "path": "Assets/Resources/RenderPipeline/UMAUniversalRenderPipelineAsset.asset",
+      "patch_file": "patches/files/004_Assets_Resources_RenderPipeline_UMAUniversalRenderPipelineAsset.asset.upatch.json",
+      "base_sha256_lf": "ff123dd800a6abd1837af1571affa914253e4cb244be243826dbd959da09efa8",
+      "target_sha256_lf": "18af83216e75c3f869f9cec2f9b3b084bd766188b6e6b1ac320f4781a72c28c9",
+      "op_count": 3
+    },
+    {
+      "path": "Assets/Scenes/Version2.unity",
+      "patch_file": "patches/files/005_Assets_Scenes_Version2.unity.upatch.json",
+      "base_sha256_lf": "039bbfd77c33fc63c657232ff667be1a4ecf88785c3b5a89b6602d8c2e6f2e7c",
+      "target_sha256_lf": "435e7e91aefa57dc7bf3fb2939e4c3f8db47aecab93d531a8e70987aef2d96a9",
+      "op_count": 1
+    },
+    {
+      "path": "Assets/Scripts/Audio/HcaWaveStream.cs",
+      "patch_file": "patches/files/006_Assets_Scripts_Audio_HcaWaveStream.cs.upatch.json",
+      "base_sha256_lf": "75ad026fd2024a7b3156ea21880b9b182e89b6010bf6558e5a53c08f20e23a0f",
+      "target_sha256_lf": "e2f93bd99160b7b8f2d89c53539279a3fa791d7ce9a4c4679d927444f3ea3894",
+      "op_count": 18
+    },
+    {
+      "path": "Assets/Scripts/Audio/UmaWaveStream.cs",
+      "patch_file": "patches/files/007_Assets_Scripts_Audio_UmaWaveStream.cs.upatch.json",
+      "base_sha256_lf": "59021952ec6f31f3f1b33ce2427f94e374b7e1fcab49bbfe18967686b6b2a7b3",
+      "target_sha256_lf": "192c34c13116564cab4fee2c88cbb4f27e8b10ba7836b80837a38b99a12c385b",
+      "op_count": 3
+    },
+    {
+      "path": "Assets/Scripts/Config.cs",
+      "patch_file": "patches/files/008_Assets_Scripts_Config.cs.upatch.json",
+      "base_sha256_lf": "df544d8c4e06caca6804be6f765155917862a7df2df164c9bb11df5eadf44141",
+      "target_sha256_lf": "f8497ba8e0db9473b8ed3af6dc85ac5974223f42416e257face32ceda939730f",
+      "op_count": 2
+    },
+    {
+      "path": "Assets/Scripts/Exporters/ModelExporter.cs",
+      "patch_file": "patches/files/009_Assets_Scripts_Exporters_ModelExporter.cs.upatch.json",
+      "base_sha256_lf": "ae3b452b8a58a94e1f8b71009e4567afe5a811c710d6b2ced5edf82b8a4e6dca",
+      "target_sha256_lf": "76677ba3670b232483058bdd947370dc5570ecddd5be5a606725310d06124cce",
+      "op_count": 1
+    },
+    {
+      "path": "Assets/Scripts/LiveToolBox/LiveViewerUI.cs",
+      "patch_file": "patches/files/010_Assets_Scripts_LiveToolBox_LiveViewerUI.cs.upatch.json",
+      "base_sha256_lf": "e36ef16481aa5d6a45b0c81c7ed9a15e84cc448a723866117f309bdf5ca15aa2",
+      "target_sha256_lf": "43f3c6f7e651b3add7cb25aa0e4874165c9825ddd17fbe8ac16afed85a8e9232",
+      "op_count": 6
+    },
+    {
+      "path": "Assets/Scripts/Screenshot.cs",
+      "patch_file": "patches/files/011_Assets_Scripts_Screenshot.cs.upatch.json",
+      "base_sha256_lf": "6439e16840acb985a3414b087f817ec2bc684fab928e8dc095abcdafe5007214",
+      "target_sha256_lf": "17121a3f533b7d9d4e23decbcb4a02d9ccfd3f8055406a6682c000f5186584d9",
+      "op_count": 2
+    },
+    {
+      "path": "Assets/Scripts/Settings/UISettingsOther.cs",
+      "patch_file": "patches/files/012_Assets_Scripts_Settings_UISettingsOther.cs.upatch.json",
+      "base_sha256_lf": "6cf2f9460a4b968dc7595f8f2903d7848cab56bad3676e1d7e3fffc1fd1671ee",
+      "target_sha256_lf": "e893bfd176c26218a9ce8c9e680c646acb3dc72d47d7dde163ffc5d8a35c2cab",
+      "op_count": 5
+    },
+    {
+      "path": "Assets/Scripts/UmaContainerCharacter.cs",
+      "patch_file": "patches/files/013_Assets_Scripts_UmaContainerCharacter.cs.upatch.json",
+      "base_sha256_lf": "94a4d4f533556ad124c90909739831327c0c9708ee225f3c4df29b2eed5f052c",
+      "target_sha256_lf": "f69b1e036ecc0e8badbc2723e0fdaf5719caeec9bc2000d5d5bd716b813a446b",
+      "op_count": 46
+    },
+    {
+      "path": "Assets/Scripts/UmaDatabase/UmaDataTypes.cs",
+      "patch_file": "patches/files/014_Assets_Scripts_UmaDatabase_UmaDataTypes.cs.upatch.json",
+      "base_sha256_lf": "420db516be82edc906e84df4d2e4606b981513a886933ab0a78a5ef2f084607d",
+      "target_sha256_lf": "f884824fcf8f861dec110e159031b4d0858b0c8e0ae62abc1de7de7a61373581",
+      "op_count": 4
+    },
+    {
+      "path": "Assets/Scripts/UmaDatabase/UmaDatabaseController.cs",
+      "patch_file": "patches/files/015_Assets_Scripts_UmaDatabase_UmaDatabaseController.cs.upatch.json",
+      "base_sha256_lf": "0f48355feae44d59fb958cca0bef6c3dd90c716dff990ad73f1fd90de597e08a",
+      "target_sha256_lf": "be205fa6a01554c6e25cdf8a5b275750e49e43203579de4cd4135ca9a5ee7c63",
+      "op_count": 2
+    },
+    {
+      "path": "Assets/Scripts/UmaSceneController.cs",
+      "patch_file": "patches/files/016_Assets_Scripts_UmaSceneController.cs.upatch.json",
+      "base_sha256_lf": "d2a29908e5b0835237671de34c34aee6fdadaf4f36bf71fc94e0b12f08021fc4",
+      "target_sha256_lf": "6af9eb075445b36162cfc001700ccec68091a657f93c23200167615f4c5a4700",
+      "op_count": 6
+    },
+    {
+      "path": "Assets/Scripts/UmaViewerAudio.cs",
+      "patch_file": "patches/files/017_Assets_Scripts_UmaViewerAudio.cs.upatch.json",
+      "base_sha256_lf": "0cb3300c9f2bc8c3d8b266315bba6832c24c05171b46c0ce3556b9decd93e5ea",
+      "target_sha256_lf": "cb9e03bec15ed6d22ae597ac6e46dca609cc117e7c4ac4b6d214ec338dc5a329",
+      "op_count": 13
+    },
+    {
+      "path": "Assets/Scripts/UmaViewerBuilder.cs",
+      "patch_file": "patches/files/018_Assets_Scripts_UmaViewerBuilder.cs.upatch.json",
+      "base_sha256_lf": "ceb004489b2be7a6110c4c793f0385a0a07a48a31cedeea533e9903dfa69ac04",
+      "target_sha256_lf": "35285e43ef4b980878569ffbb6babf6434aaa7e13188c6235dd08948f37284cb",
+      "op_count": 25
+    },
+    {
+      "path": "Assets/Scripts/UmaViewerGlobalShader.cs",
+      "patch_file": "patches/files/019_Assets_Scripts_UmaViewerGlobalShader.cs.upatch.json",
+      "base_sha256_lf": "15298ac38ff6be4f42b43362877a94b703ac2ce9f30c3d93a9550b11ddd69c7d",
+      "target_sha256_lf": "d9f02e0fc34b62e43cba773cdb7a6347b5603f2247d739b098df3c329fecceb3",
+      "op_count": 6
+    },
+    {
+      "path": "Assets/Scripts/UmaViewerMain.cs",
+      "patch_file": "patches/files/020_Assets_Scripts_UmaViewerMain.cs.upatch.json",
+      "base_sha256_lf": "65c066d7bd748f4710ebfbb37ea4da3675e7252ae3bf734ba9bb792197b4bfaf",
+      "target_sha256_lf": "c537c215a0779e205405804ec5568d4b8fee217b4abf4b725d68cf762a2691b9",
+      "op_count": 17
+    },
+    {
+      "path": "Assets/Scripts/UmaViewerUI.cs",
+      "patch_file": "patches/files/021_Assets_Scripts_UmaViewerUI.cs.upatch.json",
+      "base_sha256_lf": "54ea501e168d484d6bd2bad53b89935ec76b39abcb15ec6183617b2fec6cd5e5",
+      "target_sha256_lf": "3fd91472cc77a2d26f47731a59e1eef98468545751b68897bb6817c766b060a7",
+      "op_count": 5
+    },
+    {
+      "path": "Assets/Scripts/uGIF/CaptureToGIFCustom.cs",
+      "patch_file": "patches/files/022_Assets_Scripts_uGIF_CaptureToGIFCustom.cs.upatch.json",
+      "base_sha256_lf": "9bca0202120e07a95abcf7ce30a8ffc5d8cafa52bcf92b9183aa7e1123620ef9",
+      "target_sha256_lf": "f1f729ed0bc16ffc1e1ee67598ca6a40f502a6b36e24eb8b321b62a2c0f01f47",
+      "op_count": 1
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Cyspring/CySpringBonebase.cs",
+      "patch_file": "patches/files/023_Assets_Scripts_umamusume_Gallop_Cyspring_CySpringBonebase.cs.upatch.json",
+      "base_sha256_lf": "abe345d194d07f0cf890ec4399ae5eb54bd4955d88880bf0e22f52fcd4d5cec0",
+      "target_sha256_lf": "5c0f9269316f44dcc76845b0d51f42f36ef17f0372e295afdfa7c3210ece5105",
+      "op_count": 7
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Cyspring/CySpringCollisionRuntimeData.cs",
+      "patch_file": "patches/files/024_Assets_Scripts_umamusume_Gallop_Cyspring_CySpringCollisionRuntimeData.cs.upatch.json",
+      "base_sha256_lf": "fefa5f2ce93e756688a6d0886737378fd84594977d30812c69ca9cfeb55b929c",
+      "target_sha256_lf": "f8c62e17a0acb3f2a88fb16dfb5a38ca8e89fa30d3b4577ec15705c277b0ad47",
+      "op_count": 4
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Cyspring/CySpringController.cs",
+      "patch_file": "patches/files/025_Assets_Scripts_umamusume_Gallop_Cyspring_CySpringController.cs.upatch.json",
+      "base_sha256_lf": "3c75eabf93bb005f5fad203be845beec3d73d5c5bb2a0380f29a51605718e377",
+      "target_sha256_lf": "8d3d992378fafc65c3bb1455ce1734b785c87cf9bcd3716647f832398e787d9b",
+      "op_count": 80
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Cyspring/CySpringNative.cs",
+      "patch_file": "patches/files/026_Assets_Scripts_umamusume_Gallop_Cyspring_CySpringNative.cs.upatch.json",
+      "base_sha256_lf": "da8f6e24f82cf050e8471843a3cb9a057e07458e58d732571842c2b1ba53504f",
+      "target_sha256_lf": "5bb58896ccc1ad5b810ea89385f3da90b204e375a43db0e7b7fe1ae374bcf28b",
+      "op_count": 2
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Cyspring/CySpringWindParam.cs",
+      "patch_file": "patches/files/027_Assets_Scripts_umamusume_Gallop_Cyspring_CySpringWindParam.cs.upatch.json",
+      "base_sha256_lf": "52e41dc85a3e50db567fc210e526d6c467a450a47010c151a93fb9a8f3583fb9",
+      "target_sha256_lf": "6a43ea89f30d51a7a45147c8e907957ac8e3d183cd22f65fb534e717a6d02f83",
+      "op_count": 4
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Cyspring/Cyspring.cs",
+      "patch_file": "patches/files/028_Assets_Scripts_umamusume_Gallop_Cyspring_Cyspring.cs.upatch.json",
+      "base_sha256_lf": "56ba8b06555d1052b2819a7b18ada1364930f907982c2caba99309f4432428e0",
+      "target_sha256_lf": "ec97e9c38dbca918cf62b18c4881e2346b7fac6f0f18feba934a55b887070412",
+      "op_count": 37
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Cyspring/CyspringRootbone.cs",
+      "patch_file": "patches/files/029_Assets_Scripts_umamusume_Gallop_Cyspring_CyspringRootbone.cs.upatch.json",
+      "base_sha256_lf": "f4ab992d4fdcb92281abeeeacd1ee0440442a60679fa31729e380901b283b35a",
+      "target_sha256_lf": "f04e8250271057fc78c4c73e28c07989d26fe88efb50ecd2fa977b147182ba47",
+      "op_count": 3
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Cyspring/SkirtController.cs",
+      "patch_file": "patches/files/030_Assets_Scripts_umamusume_Gallop_Cyspring_SkirtController.cs.upatch.json",
+      "base_sha256_lf": "92e58adcd50fb7096f523e167bcf0b97b81271dd604fd6aa68c86db076d01c78",
+      "target_sha256_lf": "8a532ed7651a41cd329110e39a13ba53a0b6280452e38529ba7d0af7bf5e89e4",
+      "op_count": 25
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/ImageEffect/GallopImageEffect.cs",
+      "patch_file": "patches/files/031_Assets_Scripts_umamusume_Gallop_ImageEffect_GallopImageEffect.cs.upatch.json",
+      "base_sha256_lf": "4d124f2f8fe7db21503223d5cfcc049ba318d46dc16c7e952bc8928f4e1c2d03",
+      "target_sha256_lf": "cb8c8b9f6c9c5e7b5241947ce6951386c628bef03f92586ddd92f41736c54569",
+      "op_count": 26
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/CameraLookAt.cs",
+      "patch_file": "patches/files/032_Assets_Scripts_umamusume_Gallop_Live_CameraLookAt.cs.upatch.json",
+      "base_sha256_lf": "3ecc59cf57203691184a6bda7e4d531e01bc0540739461d106f11da1b65a5340",
+      "target_sha256_lf": "387277568931ce841213548423d03d5b63ac877c9738010e07f53bed1bb1e401",
+      "op_count": 14
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimeLine/ILiveTimelineCharactorLocator.cs",
+      "patch_file": "patches/files/033_Assets_Scripts_umamusume_Gallop_Live_Cutt_LiveTimeLine_ILiveTimelineCharactorLocator.cs.upatch.json",
+      "base_sha256_lf": "3edc16ecc629829fbb6024190f515c57cc7d052507c7621d526f1ebcf49c5616",
+      "target_sha256_lf": "17b603dc406a2ba59a53e738eb529eeb7a2007b50c9ccc5cb8bd89b65a413f6f",
+      "op_count": 3
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimeLine/LiveTimelineCharaLocator.cs",
+      "patch_file": "patches/files/034_Assets_Scripts_umamusume_Gallop_Live_Cutt_LiveTimeLine_LiveTimelineCharaLocator.cs.upatch.json",
+      "base_sha256_lf": "7a603c8efd184813822736bb5a17f9ab71de84f96efce3df38baf34c315156ff",
+      "target_sha256_lf": "4bc81072929f5d6854a6bf19d7dac22fc171ea585c4dea79a4af7326c32a032e",
+      "op_count": 23
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimeLine/LiveTimelineControl.cs",
+      "patch_file": "patches/files/035_Assets_Scripts_umamusume_Gallop_Live_Cutt_LiveTimeLine_LiveTimelineControl.cs.upatch.json",
+      "base_sha256_lf": "142d3dc910a8f584bea34db607774450845b0b6a2c029fe39e45e15e784977d0",
+      "target_sha256_lf": "20dd51c31abb85f33b8f9f3f2b88c25fa4d247c49322362156ed1853f73638b2",
+      "op_count": 143
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimeLine/LiveTimelineKeyDataType.cs",
+      "patch_file": "patches/files/036_Assets_Scripts_umamusume_Gallop_Live_Cutt_LiveTimeLine_LiveTimelineKeyDataType.cs.upatch.json",
+      "base_sha256_lf": "34004903fbc27f67efc05615b387dc3b7d12fe714b7c377c10cbffa3ea3a9a49",
+      "target_sha256_lf": "2a8cbec13f2ac6bd3b97fa705574cdb4188007d0c51396c404280014abf4bcbb",
+      "op_count": 1
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineBgColor1Data.cs",
+      "patch_file": "patches/files/037_Assets_Scripts_umamusume_Gallop_Live_Cutt_LiveTimelineDataList_LiveTimelineBgColor1Data.cs.upatch.json",
+      "base_sha256_lf": "13d9bdfafa271e15b21687559ce31e22ee18c0d24d98027c06a2f0d55eade388",
+      "target_sha256_lf": "eb9a0058d82c7ca7938dfe7627386f5b263ea7101ef2fb7e4eab796534f47b5f",
+      "op_count": 3
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineFacialData.cs",
+      "patch_file": "patches/files/038_Assets_Scripts_umamusume_Gallop_Live_Cutt_LiveTimelineDataList_LiveTimelineFacialData.cs.upatch.json",
+      "base_sha256_lf": "2ca2f401911b3912ba642015f76abf5f1beacc7f87461d531b3d20098bbecff6",
+      "target_sha256_lf": "1e58b8b97ca6806f0b1d9b71fbefe05d293b9f795b1f721357abea3035646e0e",
+      "op_count": 2
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineFormationOffsetData.cs",
+      "patch_file": "patches/files/039_Assets_Scripts_umamusume_Gallop_Live_Cutt_LiveTimelineDataList_LiveTimelineFormationOffsetData.cs.upatch.json",
+      "base_sha256_lf": "3034b51e3587c2c17ef8d36afa041668e9cb20a3e191a04dd71c7d30d13abd05",
+      "target_sha256_lf": "963d2f6fbf56151da4a6d0e5bebd26f53e9c60aa5cc4fa14a600ccfedbe9c18c",
+      "op_count": 4
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineKeyBlinkLightData.cs",
+      "patch_file": "patches/files/040_Assets_Scripts_umamusume_Gallop_Live_Cutt_LiveTimelineDataList_LiveTimelineKeyBlinkLightData.cs.upatch.json",
+      "base_sha256_lf": "ac666d5df74b00fd0b9266455291eafece46360e1833d201fadc07644f976c11",
+      "target_sha256_lf": "984b96c179630d50c5eaf6d15acba7f0c297daeb34277740150f02c2da365f05",
+      "op_count": 1
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineKeyCameraLookAtData.cs",
+      "patch_file": "patches/files/041_Assets_Scripts_umamusume_Gallop_Live_Cutt_LiveTimelineDataList_LiveTimelineKeyCameraLookAtData.cs.upatch.json",
+      "base_sha256_lf": "f68ec9b1047152d3738911a241c05b5b861e74c4e7f049694075a6675bae5ea1",
+      "target_sha256_lf": "ffdf2c12dcd95563ff6ad352983fcdafe4bb473e466a4f7bdcbad039ee1fa4f5",
+      "op_count": 1
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineKeyDataListTemplate.cs",
+      "patch_file": "patches/files/042_Assets_Scripts_umamusume_Gallop_Live_Cutt_LiveTimelineDataList_LiveTimelineKeyDataListTemplate.cs.upatch.json",
+      "base_sha256_lf": "080cb79f6133bbec927331da84187a5dcb3e071995f90890d991b5c34b806dbe",
+      "target_sha256_lf": "29f2278fd74185ffc01024e92314c303ade54b9a1e58091ee78114d72d762604",
+      "op_count": 4
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineKeyPostFilmDataList.cs",
+      "patch_file": "patches/files/043_Assets_Scripts_umamusume_Gallop_Live_Cutt_LiveTimelineDataList_LiveTimelineKeyPostFilmDataList.cs.upatch.json",
+      "base_sha256_lf": "931c028dc5474f286dbfaedac80eadf93767ab1e47c93333ae8ee84e0c4dc142",
+      "target_sha256_lf": "6880c9361fdd50118bb8b0a5e9fc6ea7ab3b04b5b00a95b006bd049e13599017",
+      "op_count": 1
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineMobCyalumeControlData.cs",
+      "patch_file": "patches/files/044_Assets_Scripts_umamusume_Gallop_Live_Cutt_LiveTimelineDataList_LiveTimelineMobCyalumeControlData.cs.upatch.json",
+      "base_sha256_lf": "3b5c810fda9ad3afb387f4ddfd98a47e9bcfbae9f481b86b6bfeacafcfbd9919",
+      "target_sha256_lf": "59ca23f5f6645bdf80f2f659c5dd86ebca16b45deb2716cf96f9af58fb97303d",
+      "op_count": 4
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineMotionSequence.cs",
+      "patch_file": "patches/files/045_Assets_Scripts_umamusume_Gallop_Live_Cutt_LiveTimelineMotionSequence.cs.upatch.json",
+      "base_sha256_lf": "83fc8826d9b7a861acab45438ed444ef13ee4ec888744ae1595b6148824feb93",
+      "target_sha256_lf": "a32e75c7b7de901fbbca288a122d3ccf5e540dba0b79f2116d356e725b221308",
+      "op_count": 21
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineWorkSheet.cs",
+      "patch_file": "patches/files/046_Assets_Scripts_umamusume_Gallop_Live_Cutt_LiveTimelineWorkSheet.cs.upatch.json",
+      "base_sha256_lf": "05d4e516b466ad6f3cf8cd6d33616c5de7a14b904565b641fb987210b732eaa2",
+      "target_sha256_lf": "ecbdb3b42d14362e2f9a25782581c159899eae5a0b0cb7ee5b9b20578c623ff1",
+      "op_count": 2
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cyalume/CyalumeAutoBinder.cs",
+      "patch_file": "patches/files/047_Assets_Scripts_umamusume_Gallop_Live_Cyalume_CyalumeAutoBinder.cs.upatch.json",
+      "base_sha256_lf": "c994f7414d5311bf630c979fe7df7fed52ad56e25d40d0316484313ccefe175b",
+      "target_sha256_lf": "6cc383b3e83cf606a5626f8c88134b3c15fe9963188ad046c7b24c21e0acc159",
+      "op_count": 2
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cyalume/CyalumeController3D.cs",
+      "patch_file": "patches/files/048_Assets_Scripts_umamusume_Gallop_Live_Cyalume_CyalumeController3D.cs.upatch.json",
+      "base_sha256_lf": "bc210d3cfae9b4c7a575a452c915b08477ac47c35d187b03c3e9ae24d2dc6159",
+      "target_sha256_lf": "2309e2468e9968582cbae5cb356076e719aef772bfaa2992129304200293c228",
+      "op_count": 21
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cyalume/CyalumeControllerBase.cs",
+      "patch_file": "patches/files/049_Assets_Scripts_umamusume_Gallop_Live_Cyalume_CyalumeControllerBase.cs.upatch.json",
+      "base_sha256_lf": "b74e3f8bffe390165a7c2e375969192ec534bfa41a182a3350f4ad8c06b69283",
+      "target_sha256_lf": "21d9505d154eea106d5fbe89ecd8938b4619e2c59d61afc486e2a957c5e51e55",
+      "op_count": 17
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Cyalume/MobShadowController.cs",
+      "patch_file": "patches/files/050_Assets_Scripts_umamusume_Gallop_Live_Cyalume_MobShadowController.cs.upatch.json",
+      "base_sha256_lf": "dce28b1bd36a1a8ec0c2c1a8d48d576a1b1cec1d8a9bee28619f0d4a83b9e0ce",
+      "target_sha256_lf": "bed9b086c3a243e4c3d296ab118674fe778d80e3f4ceb8d496c4a1c87f009068",
+      "op_count": 2
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Director.cs",
+      "patch_file": "patches/files/051_Assets_Scripts_umamusume_Gallop_Live_Director.cs.upatch.json",
+      "base_sha256_lf": "81f3c3c39ee55a2f0fe001680ee52b4e765d6ce88eb646df09e53b3fcad3b527",
+      "target_sha256_lf": "53904e6dd952a4b632aea59842b3ac8beb797bbdb3ff46f8ac119ee466fbbe8c",
+      "op_count": 92
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/LaserController.cs",
+      "patch_file": "patches/files/052_Assets_Scripts_umamusume_Gallop_Live_LaserController.cs.upatch.json",
+      "base_sha256_lf": "a4579f0395052bef8ad2f7e264d4a7bb3061ab8d5bbde306310f4f732f657db8",
+      "target_sha256_lf": "5b691850aba2606e93a297576597124d1b64ab8ca55a101d015d71ead9158e00",
+      "op_count": 1
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/MirrorReflection.cs",
+      "patch_file": "patches/files/053_Assets_Scripts_umamusume_Gallop_Live_MirrorReflection.cs.upatch.json",
+      "base_sha256_lf": "978a95a896d1f5b5c5f5a289ea4f07a0b01d4acfe33903e96ba3192f48616765",
+      "target_sha256_lf": "8318bc7c4945c06a7b9ca81f95be4a22b3d7a60d1e6bf22f79388e2cd03f8d18",
+      "op_count": 9
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Monitor/MonitorUvMovieProvider.cs",
+      "patch_file": "patches/files/054_Assets_Scripts_umamusume_Gallop_Live_Monitor_MonitorUvMovieProvider.cs.upatch.json",
+      "base_sha256_lf": "a401b7b83a6f5e8d4bfbb1f7d1c4f1c1c78d2d3a1977137a2ae96371ebddc61c",
+      "target_sha256_lf": "6ff16c64da47985582f2db27fcd77fb273762657b971dade9a7e8eb9945c964a",
+      "op_count": 3
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/Monitor/StageMonitorDriver.cs",
+      "patch_file": "patches/files/055_Assets_Scripts_umamusume_Gallop_Live_Monitor_StageMonitorDriver.cs.upatch.json",
+      "base_sha256_lf": "7188e34cbde466bed654d2c77493ca3ca684cc188b00434af6b1a6acf6453493",
+      "target_sha256_lf": "4fda32bb1b3015e4992c1f3165e608a2bd896e6cec7cf5f83b7ebfe269f478ff",
+      "op_count": 29
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/StageBlinkLightDriver.cs",
+      "patch_file": "patches/files/056_Assets_Scripts_umamusume_Gallop_Live_StageBlinkLightDriver.cs.upatch.json",
+      "base_sha256_lf": "4101063a91155aa5f02bbec2eccbd08ddc70afeccc6d03d2c57bce933e873b1a",
+      "target_sha256_lf": "e00945b97a0a22f3b0f623745736777f840a29f4f48625f0b26c963946a7f74a",
+      "op_count": 5
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/StageController.cs",
+      "patch_file": "patches/files/057_Assets_Scripts_umamusume_Gallop_Live_StageController.cs.upatch.json",
+      "base_sha256_lf": "176a3748bd65ef610bbcd0317be374db2f4e62d3589e5831d3ad48c9bf088267",
+      "target_sha256_lf": "4679cf64b8bba64a4ed29e6636d17c357ea8ccbcee9fadc77a120be1b5e8b355",
+      "op_count": 44
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/StageLensFlareDriver.cs",
+      "patch_file": "patches/files/058_Assets_Scripts_umamusume_Gallop_Live_StageLensFlareDriver.cs.upatch.json",
+      "base_sha256_lf": "39b4d1dc2f80d1943c8731b50e356ac686a443fb5c544a0eeff0bb88be501ffe",
+      "target_sha256_lf": "e801437422a290fe42352193cee940cf8f22f302c409c49216e72c39aaaec774",
+      "op_count": 2
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/uv scroll light/StageUVScrollLightDriver.cs",
+      "patch_file": "patches/files/059_Assets_Scripts_umamusume_Gallop_Live_uv_scroll_light_StageUVScrollLightDriver.cs.upatch.json",
+      "base_sha256_lf": "fbababe66b6d341d952da0d06717785165ae322ecc555e61a878df58528833b5",
+      "target_sha256_lf": "5aa0d0a42d8e56cc7d27e8431c7b71d9d319f18e1bac660ab7333b0224b5d1e5",
+      "op_count": 1
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/Live/uv scroll light/UVScrollLightController.cs",
+      "patch_file": "patches/files/060_Assets_Scripts_umamusume_Gallop_Live_uv_scroll_light_UVScrollLightController.cs.upatch.json",
+      "base_sha256_lf": "fbbffe5f1eb5acbe5f8f86edaca696b9b7dcdee92cb08c8abea0b19f4a2ac154",
+      "target_sha256_lf": "07b42d22e34f10b601ff8fdffa909b954dcfda5867fd074e9a6da42e69ab7f46",
+      "op_count": 4
+    },
+    {
+      "path": "Assets/Scripts/umamusume/Gallop/RenderPipeline/ShaderManager.cs",
+      "patch_file": "patches/files/061_Assets_Scripts_umamusume_Gallop_RenderPipeline_ShaderManager.cs.upatch.json",
+      "base_sha256_lf": "c05181dad5065e82e80af3ad21061114dd1341d8ef74f3f1b8df888442cc855e",
+      "target_sha256_lf": "740e14c3e35ba904463898943e62a9fe1fabcb1108ba5e9acb9522ff71445935",
+      "op_count": 4
+    },
+    {
+      "path": "ProjectSettings/GraphicsSettings.asset",
+      "patch_file": "patches/files/062_ProjectSettings_GraphicsSettings.asset.upatch.json",
+      "base_sha256_lf": "5f2d0b714bb6ac68aa17d9afa0b64d1c3f0494c6a9f83bfbe85345d14a1e69b6",
+      "target_sha256_lf": "a5316c615eb65dc79539923ab77196a0a8f83e12b842eae5fcc8456547143d8e",
+      "op_count": 2
+    },
+    {
+      "path": "ProjectSettings/ProjectSettings.asset",
+      "patch_file": "patches/files/063_ProjectSettings_ProjectSettings.asset.upatch.json",
+      "base_sha256_lf": "458bcbc5b14b4bfd9883832f4a52cc0299acfcd395d3245415c6ae169a42814a",
+      "target_sha256_lf": "ec14c29e51f9cb3241e9606650bfe611864032d0874ff7d69e42f5c828dda19d",
+      "op_count": 2
+    },
+    {
+      "path": "ProjectSettings/TagManager.asset",
+      "patch_file": "patches/files/064_ProjectSettings_TagManager.asset.upatch.json",
+      "base_sha256_lf": "b5c021a525113f186f5779781e6a0b92cccd0dd8d477aae3b120223aab8648c1",
+      "target_sha256_lf": "2249ecd9c2fb57b63a604375ab4b837d2d059907373dacffad2d90cf64e3377f",
+      "op_count": 1
+    }
+  ]
+}

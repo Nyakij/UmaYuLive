@@ -1,0 +1,38 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineKeyPostFilmDataList.cs",
+  "base_sha256_lf": "931c028dc5474f286dbfaedac80eadf93767ab1e47c93333ae8ee84e0c4dc142",
+  "target_sha256_lf": "6880c9361fdd50118bb8b0a5e9fc6ea7ab3b04b5b00a95b006bd049e13599017",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      71,
+      0,
+      [
+        "        public string BlinkLightName; // 0xD4",
+        "        public int BlinkLightNameHash; // 0xD8",
+        "        public int BlinkLightContainerIndex; // 0xDC",
+        "        public float BlinkLightBrightnessPower; // 0xE0",
+        "        public bool IsAdjustedBlinkLightColor; // 0xE4",
+        "    }",
+        "",
+        "    [System.Serializable]",
+        "    public class LiveTimelineKeyPostFilmDataList : LiveTimelineKeyDataListTemplate<LiveTimelineKeyPostFilmData>",
+        "    {",
+        "    }",
+        "",
+        "    [System.Serializable]",
+        "    public class LiveTimelinePostFilmData : ILiveTimelineGroupDataWithName",
+        "    {",
+        "        private const string default_name = \"PostFilm\";",
+        "        public LiveTimelineKeyPostFilmDataList keys;",
+        "",
+        "        public string SafeName",
+        "        {",
+        "            get { return string.IsNullOrWhiteSpace(name) ? default_name : name; }",
+        "        }"
+      ]
+    ]
+  ]
+}

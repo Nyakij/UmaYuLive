@@ -1,0 +1,223 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/CameraLookAt.cs",
+  "base_sha256_lf": "3ecc59cf57203691184a6bda7e4d531e01bc0540739461d106f11da1b65a5340",
+  "target_sha256_lf": "387277568931ce841213548423d03d5b63ac877c9738010e07f53bed1bb1e401",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      6,
+      0,
+      [
+        "    /// <summary>",
+        "    /// Controls the MotionCamera node (Node 0) when animated by a camera motion animation clip.",
+        "    /// Synchronizes the camera rig animator to the music clock and translates FOV, position, and rotation.",
+        "    /// </summary>"
+      ]
+    ],
+    [
+      8,
+      23,
+      [
+        "        [SerializeField]",
+        "        private Camera _targetCamera;",
+        "        [SerializeField]",
+        "        private GameObject _attachObject;",
+        "        private Transform _tmAttachObject;",
+        "        [SerializeField]",
+        "        private GameObject _translateObject;",
+        "        private Transform _tmTranslateObject;",
+        "        [SerializeField]",
+        "        private GameObject _rotateObject;",
+        "        private Transform _tmRotateObject;",
+        "        [SerializeField]",
+        "        private GameObject _fovObject;",
+        "        private Transform _tmFOVObject;",
+        "        [SerializeField]",
+        "        private float _multiplyValue = 100f;",
+        "        [SerializeField]",
+        "        private float _fieldOfViewLimit = 1f;",
+        "        [SerializeField]",
+        "        private GameObject _cameraMotionObject;",
+        "        [SerializeField]",
+        "        private Animator _cameraAnimator;",
+        "        private Quaternion _currentQuaternion;"
+      ]
+    ],
+    [
+      33,
+      1,
+      []
+    ],
+    [
+      35,
+      2,
+      []
+    ],
+    [
+      40,
+      9,
+      [
+        "            if (_targetCamera == null)",
+        "            {",
+        "                _targetCamera = GetComponentInChildren<Camera>(true);",
+        "            }",
+        "",
+        "            if (_attachObject != null && _targetCamera != null)",
+        "            {",
+        "                _targetCamera.transform.parent = _attachObject.transform;",
+        "                _targetCamera.transform.localPosition = Vector3.zero;",
+        "                _targetCamera.transform.localRotation = Quaternion.Euler(new Vector3(0f, 180f, 0f));",
+        "                _targetCamera.transform.localScale = Vector3.one;",
+        "            }",
+        "",
+        "            if (_cameraAnimator == null && _cameraMotionObject != null)",
+        "            {",
+        "                _cameraAnimator = _cameraMotionObject.GetComponent<Animator>();",
+        "            }",
+        "",
+        "            if (_fovObject != null) _tmFOVObject = _fovObject.transform;",
+        "            if (_rotateObject != null) _tmRotateObject = _rotateObject.transform;",
+        "            if (_attachObject != null) _tmAttachObject = _attachObject.transform;",
+        "            if (_translateObject != null) _tmTranslateObject = _translateObject.transform;",
+        ""
+      ]
+    ],
+    [
+      50,
+      0,
+      [
+        "        }",
+        "",
+        "        /// <summary>",
+        "        /// Assigns an animation clip to the camera animator using the camera override controller template.",
+        "        /// </summary>",
+        "        public void SetCameraAnimationClip(AnimationClip clip)",
+        "        {",
+        "            if (_cameraAnimator == null && _cameraMotionObject != null)",
+        "            {",
+        "                _cameraAnimator = _cameraMotionObject.GetComponent<Animator>();",
+        "            }",
+        "            if (_cameraAnimator == null) return;",
+        "",
+        "            if (clip != null)",
+        "            {",
+        "                if (!(_cameraAnimator.runtimeAnimatorController is AnimatorOverrideController))",
+        "                {",
+        "                    if (UmaViewerBuilder.Instance != null && UmaViewerBuilder.Instance.CameraOverrideController != null)",
+        "                    {",
+        "                        _cameraAnimator.runtimeAnimatorController = Instantiate(UmaViewerBuilder.Instance.CameraOverrideController);",
+        "                    }",
+        "                }",
+        "",
+        "                if (_cameraAnimator.runtimeAnimatorController is AnimatorOverrideController overrideCtrl)",
+        "                {",
+        "                    overrideCtrl[\"clip_1\"] = clip;",
+        "                    _animationLength = clip.length;",
+        "                    _initializeAnimationLength = true;",
+        "                    _cameraAnimator.Play(\"motion_1\", 0, 0f);",
+        "                    _cameraAnimator.speed = 0f;",
+        "                }",
+        "                else",
+        "                {",
+        "                    _animationLength = clip.length;",
+        "                    _initializeAnimationLength = true;",
+        "                }",
+        "            }",
+        "            else",
+        "            {",
+        "                _initializeAnimationLength = false;",
+        "                _animationLength = 0f;",
+        "            }"
+      ]
+    ],
+    [
+      54,
+      1,
+      [
+        "            if (_targetCamera != null && _cameraAnimator != null && Director.instance != null)"
+      ]
+    ],
+    [
+      68,
+      0,
+      [
+        "        /// <summary>",
+        "        /// Synchronizes the camera animator with the music clock.",
+        "        /// </summary>"
+      ]
+    ],
+    [
+      70,
+      1,
+      [
+        "            if (_cameraAnimator == null && _cameraMotionObject != null)",
+        "            {",
+        "                _cameraAnimator = _cameraMotionObject.GetComponent<Animator>();",
+        "            }",
+        "",
+        "            if (_cameraAnimator != null && _cameraAnimator.runtimeAnimatorController != null && Director.instance != null)"
+      ]
+    ],
+    [
+      74,
+      1,
+      [
+        "                    var stateInfo = _cameraAnimator.GetCurrentAnimatorStateInfo(0);",
+        "                    _animationLength = stateInfo.length;"
+      ]
+    ],
+    [
+      77,
+      3,
+      [
+        "",
+        "                if (_animationLength > 0.0001f)",
+        "                {",
+        "                    float musicTime = Director.instance.CalcFrameJustifiedMusicTime();",
+        "                    float normalizedTime = Mathf.Clamp01(musicTime / _animationLength);",
+        "                    _cameraAnimator.Play(0, -1, normalizedTime);",
+        "                    _cameraAnimator.speed = 0f;",
+        "                }"
+      ]
+    ],
+    [
+      86,
+      4,
+      []
+    ],
+    [
+      94,
+      1,
+      [
+        "            if (_targetCamera == null || _tmFOVObject == null || _tmTranslateObject == null || _tmRotateObject == null || _tmAttachObject == null)",
+        "                return;",
+        "",
+        "            float rawFov = (0f - _tmFOVObject.localPosition.x) * _multiplyValue;",
+        "            if (_cameraAnimator != null && _cameraAnimator.runtimeAnimatorController != null && _animationLength > 0.0001f)",
+        "            {",
+        "                _targetCamera.fieldOfView = Mathf.Max(rawFov, Mathf.Max(5f, _fieldOfViewLimit));",
+        "            }",
+        "            else if (rawFov > 5f)",
+        "            {",
+        "                _targetCamera.fieldOfView = Mathf.Max(rawFov, _fieldOfViewLimit);",
+        "            }",
+        "            else",
+        "            {",
+        "                _targetCamera.fieldOfView = 50f;",
+        "            }",
+        ""
+      ]
+    ],
+    [
+      96,
+      1,
+      [
+        "            _currentQuaternion = Quaternion.AngleAxis((0f - _tmRotateObject.localPosition.z) * _multiplyValue, Vector3.forward) *",
+        "                                 Quaternion.AngleAxis((0f - _tmRotateObject.localPosition.y) * _multiplyValue, Vector3.up) *",
+        "                                 Quaternion.AngleAxis((0f - _tmRotateObject.localPosition.x) * _multiplyValue, Vector3.right);"
+      ]
+    ]
+  ]
+}

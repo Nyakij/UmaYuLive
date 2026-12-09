@@ -1,0 +1,65 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/RenderPipeline/ShaderManager.cs",
+  "base_sha256_lf": "c05181dad5065e82e80af3ad21061114dd1341d8ef74f3f1b8df888442cc855e",
+  "target_sha256_lf": "740e14c3e35ba904463898943e62a9fe1fabcb1108ba5e9acb9522ff71445935",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      462,
+      0,
+      [
+        "        // Port-supplied replacement for the authored BiRP depth-only occluder shader.",
+        "        private static Shader _urpDepthOnlyShader;",
+        "        private static bool _urpDepthOnlyResolved;",
+        ""
+      ]
+    ],
+    [
+      463,
+      0,
+      [
+        "        private const string UrpDepthOnlyShaderName = \"StageDepthOnly\";"
+      ]
+    ],
+    [
+      790,
+      0,
+      [
+        "            // A stage depth-only occluder carries a render-pipeline-independent pass list: the",
+        "            // authored BiRP shader draws its cubes as solid black polygons under URP, so the port",
+        "            // supplies its own depth-texture-only replacement (colour mask 0, ZWrite on, no",
+        "            // colour-pass pass) that never occludes the sky or the backdrop behind the shell.",
+        "            if (kinds == ShaderKinds.StageDepthOnly)",
+        "            {",
+        "                Shader depthOnly = LoadUrpDepthOnlyShader();",
+        "                if (depthOnly != null)",
+        "                {",
+        "                    return depthOnly;",
+        "                }",
+        "            }",
+        ""
+      ]
+    ],
+    [
+      803,
+      0,
+      [
+        "        }",
+        "",
+        "        /// <summary>The port's URP depth-only occluder shader, or null when the resource is absent",
+        "        /// so the authored shader stays the fallback.</summary>",
+        "        public static Shader LoadUrpDepthOnlyShader()",
+        "        {",
+        "            if (!_urpDepthOnlyResolved)",
+        "            {",
+        "                _urpDepthOnlyShader = Resources.Load<Shader>(UrpDepthOnlyShaderName);",
+        "                _urpDepthOnlyResolved = true;",
+        "            }",
+        "",
+        "            return _urpDepthOnlyShader;"
+      ]
+    ]
+  ]
+}

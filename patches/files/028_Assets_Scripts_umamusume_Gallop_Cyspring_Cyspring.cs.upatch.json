@@ -1,0 +1,499 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Cyspring/Cyspring.cs",
+  "base_sha256_lf": "56ba8b06555d1052b2819a7b18ada1364930f907982c2caba99309f4432428e0",
+  "target_sha256_lf": "ec97e9c38dbca918cf62b18c4881e2346b7fac6f0f18feba934a55b887070412",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      17,
+      0,
+      [
+        "",
+        "        /// <summary>",
+        "        /// Shortest authored oscillation cycle that still advances the phase finitely. Keys that",
+        "        /// author <c>0</c> cycles would divide by zero and inject <c>NaN</c> into the native solver,",
+        "        /// so an axis authored like that is treated as inactive instead.",
+        "        /// </summary>",
+        "        private const float MIN_WIND_CYCLE = 1e-4f;",
+        "",
+        "        /// <summary>Squared length below which a wind vector counts as \"no wind at all\".</summary>",
+        "        private const float MIN_WIND_VECTOR_SQR = 1e-6f;",
+        "",
+        "        /// <summary>",
+        "        /// Ceiling for the upward acceleration wind may add to a skirt-linked cloth chain, as a",
+        "        /// fraction of that chain's authored gravity. Wind that pushes harder than gravity lifts the",
+        "        /// panels above horizontal (the inverted-umbrella skirt), so the authored gravity is the",
+        "        /// physical bound the solver's own data already provides.",
+        "        /// </summary>",
+        "        private const float SKIRT_WIND_LIFT_GRAVITY_MAX = 0.9f;"
+      ]
+    ],
+    [
+      105,
+      0,
+      [
+        "        /// <summary>",
+        "        /// Live native collision slots handed to <c>CySpringPlugin.dll</c>. Diagnostics read the",
+        "        /// <c>IsEnable</c>/<c>IsCharaCollision</c> flags here so activation is directly observable.",
+        "        /// </summary>",
+        "        public NativeClothCollision[] NativeCollisionArray => _nativeCollisionArray;",
+        ""
+      ]
+    ],
+    [
+      136,
+      0,
+      [
+        "",
+        "        public CySpringController.Parts Part { get; set; } = CySpringController.Parts.Head;"
+      ]
+    ],
+    [
+      491,
+      0,
+      [
+        "        /// Each slot's <c>IsEnable</c>/<c>IsCharaCollision</c> flags are written by the runtime entry",
+        "        /// itself (chara entries enable with <c>IsCharaCollision = 1</c>, env entries clear it), so a",
+        "        /// freshly built array is already solvable by the plugin."
+      ]
+    ],
+    [
+      592,
+      0,
+      [
+        "        /// <summary>",
+        "        /// Multiplies every cloth bone's gravity by <paramref name=\"scale\"/>. The native solver always",
+        "        /// receives <c>authoredGravity * scale</c>, so passing <c>1.0</c> restores the authored",
+        "        /// <c>CySpringDataContainer</c> value exactly however often it is applied.",
+        "        /// </summary>",
+        "        public void MulGravityScale(float scale)",
+        "        {",
+        "            if (_rootBoneArray == null)",
+        "                return;",
+        "",
+        "            for (int i = 0; i < _rootBoneArray.Length; i++)",
+        "            {",
+        "                CySpringRootBone root = _rootBoneArray[i];",
+        "                if (root == null)",
+        "                    continue;",
+        "",
+        "                root.MulGravityScale(scale);",
+        "",
+        "                if (root.ChildBoneList == null)",
+        "                    continue;",
+        "",
+        "                for (int j = 0; j < root.ChildBoneList.Count; j++)",
+        "                    root.ChildBoneList[j]?.MulGravityScale(scale);",
+        "            }",
+        "        }",
+        "",
+        "        /// <summary>",
+        "        /// Multiplies the gravity of the chains whose root bone name starts with",
+        "        /// <paramref name=\"rootBonePrefix\"/> and leaves every other chain untouched, which is how the",
+        "        /// CUTT <c>charaMotionNoiseKeys</c> override targets a single cloth rig (Song <c>#1006</c>",
+        "        /// scales <c>Sp_Hi_CSkirt</c> alone). Still relative to the authored gravity, so <c>1.0</c>",
+        "        /// restores the asset; an empty prefix scales every chain.",
+        "        /// </summary>",
+        "        public void MulGravityScale(float scale, string rootBonePrefix)",
+        "        {",
+        "            if (_rootBoneArray == null)",
+        "                return;",
+        "",
+        "            if (string.IsNullOrEmpty(rootBonePrefix))",
+        "            {",
+        "                MulGravityScale(scale);",
+        "                return;",
+        "            }",
+        "",
+        "            for (int i = 0; i < _rootBoneArray.Length; i++)",
+        "            {",
+        "                CySpringRootBone root = _rootBoneArray[i];",
+        "                if (root == null)",
+        "                    continue;",
+        "",
+        "                string name = root.BoneName;",
+        "                if (string.IsNullOrEmpty(name) ||",
+        "                    name.IndexOf(rootBonePrefix, StringComparison.Ordinal) != 0)",
+        "                    continue;",
+        "",
+        "                root.MulGravityScale(scale);",
+        "",
+        "                if (root.ChildBoneList == null)",
+        "                    continue;",
+        "",
+        "                for (int j = 0; j < root.ChildBoneList.Count; j++)",
+        "                    root.ChildBoneList[j]?.MulGravityScale(scale);",
+        "            }",
+        "        }",
+        ""
+      ]
+    ],
+    [
+      610,
+      0,
+      [
+        "",
+        "            UpdateNativeCollision(legacyScale);"
+      ]
+    ],
+    [
+      649,
+      1,
+      [
+        "        /// <summary>",
+        "        /// Runs one native solve step over every root chain.",
+        "        /// <paramref name=\"hipMoveRateDistance\"/> is the hip displacement of this step already",
+        "        /// normalised to one 60 Hz frame: the authored <c>HipMoveInfluenceDistance</c> /",
+        "        /// <c>HipMoveInfluenceMaxDistance</c> thresholds are per-60 Hz-frame distances, so the",
+        "        /// caller converts the frame's real displacement before it reaches this level.",
+        "        /// </summary>",
+        "        public void UpdateSpring(float hipMoveRateDistance, float timescale = 1f, float springRate = 1f, bool calc60FPS = false)"
+      ]
+    ],
+    [
+      651,
+      2,
+      [
+        "            float mainHipMoveRate = GetHipMoveRate(_springData, hipMoveRateDistance);",
+        "            float addHipMoveRate = GetHipMoveRate(_addData, hipMoveRateDistance);"
+      ]
+    ],
+    [
+      688,
+      1,
+      [
+        "        /// <summary>",
+        "        /// Runs one native solve step with wind. See <see cref=\"UpdateSpring\"/> for the meaning of",
+        "        /// <paramref name=\"hipMoveRateDistance\"/>.",
+        "        /// </summary>",
+        "        public void UpdateSpringHasWind(float hipMoveRateDistance, float windPowerRate, float timescale = 1f, bool calc60FPS = false, float springRate = 1f)"
+      ]
+    ],
+    [
+      695,
+      2,
+      [
+        "            float mainHipMoveRate = GetHipMoveRate(_springData, hipMoveRateDistance);",
+        "            float addHipMoveRate = GetHipMoveRate(_addData, hipMoveRateDistance);"
+      ]
+    ],
+    [
+      736,
+      0,
+      [
+        "        /// <summary>",
+        "        /// Wind velocity handed to the native solver for one root chain. The authored wave is split",
+        "        /// into its horizontal and vertical components without re-normalising the horizontal one, so",
+        "        /// a wind that points mostly up keeps its mostly-up shape instead of being amplified into a",
+        "        /// full-strength sideways push plus three times as much vertical lift. The upward part of a",
+        "        /// skirt-linked chain is additionally bounded by that chain's authored gravity, which is the",
+        "        /// only acceleration keeping the panels hanging.",
+        "        /// </summary>"
+      ]
+    ],
+    [
+      738,
+      0,
+      [
+        "            if (windData == null)",
+        "                return Vector3.zero;",
+        ""
+      ]
+    ],
+    [
+      740,
+      9,
+      [
+        "            if (windData.EnableVerticalWind)"
+      ]
+    ],
+    [
+      754,
+      1,
+      [
+        "            if (windData.EnableHorizontalWind)"
+      ]
+    ],
+    [
+      760,
+      1,
+      [
+        "            // A key that disabled both oscillations may still author a direction; it then blows",
+        "            // steadily instead of inheriting the container's default oscillation.",
+        "            if (!IsFiniteVector(raw) || raw.sqrMagnitude <= MIN_WIND_VECTOR_SQR)",
+        "                raw = windData.SteadyWindDir;",
+        "",
+        "            if (!IsFiniteVector(raw) || raw.sqrMagnitude <= MIN_WIND_VECTOR_SQR)"
+      ]
+    ],
+    [
+      764,
+      4,
+      []
+    ],
+    [
+      770,
+      2,
+      [
+        "            Vector3 wind = new Vector3(",
+        "                normalized.x * power * HORIZONTAL_WIND_RATE,"
+      ]
+    ],
+    [
+      773,
+      1,
+      [
+        "                normalized.z * power * HORIZONTAL_WIND_RATE);",
+        "",
+        "            if (!IsFiniteVector(wind))",
+        "                return Vector3.zero;",
+        "",
+        "            if (wind.y > 0.0f && root != null && root.LinkSkirtIndex >= 0)",
+        "            {",
+        "                float gravity = root.Gravity;",
+        "                wind.y = IsFinite(gravity) && gravity > 0.0f",
+        "                    ? Mathf.Min(wind.y, gravity * SKIRT_WIND_LIFT_GRAVITY_MAX)",
+        "                    : 0.0f;",
+        "            }",
+        "",
+        "            return wind;",
+        "        }",
+        "",
+        "        private static bool IsFinite(float value)",
+        "        {",
+        "            return !float.IsNaN(value) && !float.IsInfinity(value);",
+        "        }",
+        "",
+        "        private static bool IsFiniteVector(Vector3 value)",
+        "        {",
+        "            return IsFinite(value.x) && IsFinite(value.y) && IsFinite(value.z);",
+        "        }",
+        "",
+        "        /// <summary>",
+        "        /// A cycle is usable only when dividing by it keeps the phase finite: zero, negative and",
+        "        /// non-finite cycles are the shapes that produced <c>NaN</c> bone transforms.",
+        "        /// </summary>",
+        "        private static bool IsUsableWindCycle(float cycle)",
+        "        {",
+        "            return IsFinite(cycle) && cycle > MIN_WIND_CYCLE;"
+      ]
+    ],
+    [
+      786,
+      1,
+      [
+        "        /// <summary>",
+        "        /// Maps the hips' 60 Hz-normalised displacement to the native <c>moveRate</c>: <c>1.0</c>",
+        "        /// leaves the spring free at idle and gentle speeds, and the rate falls monotonically to",
+        "        /// <c>0.0</c> once the hips move further than",
+        "        /// <see cref=\"CySpringParamDataAsset.HipMoveInfluenceMaxDistance\"/> in one 60 Hz frame, where",
+        "        /// the solver applies the authored <c>MoveSpringApplyRate</c> follow-through. Both thresholds",
+        "        /// always come from the same parameter set as the caller's spring data, so the additional",
+        "        /// (<c>_addData</c>) spring must never be measured against the main spring's thresholds.",
+        "        /// </summary>",
+        "        private float GetHipMoveRate(CySpringParamDataAsset springData, float hipMoveRateDistance)"
+      ]
+    ],
+    [
+      793,
+      1,
+      [
+        "            float minDistance = springData.HipMoveInfluenceDistance;",
+        "            float maxDistance = springData.HipMoveInfluenceMaxDistance;",
+        "",
+        "            if (hipMoveRateDistance <= minDistance)"
+      ]
+    ],
+    [
+      796,
+      4,
+      [
+        "            float range = maxDistance - minDistance;",
+        "            if (range <= float.Epsilon)",
+        "                return 0.0f;"
+      ]
+    ],
+    [
+      801,
+      4,
+      [
+        "            return Mathf.Clamp01((maxDistance - hipMoveRateDistance) / range);",
+        "        }"
+      ]
+    ],
+    [
+      806,
+      1,
+      [
+        "        /// <summary>",
+        "        /// Hip-move rate the main spring would receive for the given 60 Hz-normalised displacement.",
+        "        /// Diagnostics use it to prove the authored thresholds engage on real choreography; it never",
+        "        /// mutates simulation state.",
+        "        /// </summary>",
+        "        public float GetMainHipMoveRate(float hipMoveRateDistance)",
+        "        {",
+        "            return GetHipMoveRate(_springData, hipMoveRateDistance);"
+      ]
+    ],
+    [
+      822,
+      0,
+      [
+        "        /// <summary>",
+        "        /// Builds the wind basis of one part from its authored <see cref=\"CySpringWindParam\"/>.",
+        "        /// The wind reaches the native solver in world space, so a character-local direction is",
+        "        /// rotated by the staged world rotation (<c>FormationOffset</c> + owner rotation) instead of",
+        "        /// the transform's local rotation. An axis whose cycle cannot produce a finite phase stays",
+        "        /// off, and a key that disables both oscillations keeps its authored direction as a steady",
+        "        /// wind rather than inheriting the container's default oscillation.",
+        "        /// </summary>"
+      ]
+    ],
+    [
+      830,
+      2,
+      [
+        "            Quaternion rootWorldRotation =",
+        "                _rootTransform != null ? _rootTransform.rotation : Quaternion.identity;"
+      ]
+    ],
+    [
+      833,
+      1,
+      [
+        "            windParam.GetDirection(rootWorldRotation, ref direction, ref right);",
+        "",
+        "            bool hasDirection = IsFiniteVector(direction) && direction.sqrMagnitude > MIN_WIND_VECTOR_SQR;",
+        "",
+        "            float verticalCycle = windParam.VerticalCycle;",
+        "            float horizontalCycle = windParam.HorizontalCycle;",
+        "            bool hasVerticalCycle = IsUsableWindCycle(verticalCycle);",
+        "            bool hasHorizontalCycle = IsUsableWindCycle(horizontalCycle);",
+        "",
+        "            bool waveAuthored = windParam.IsEnableVertical || windParam.IsEnableHorizontal;",
+        "",
+        "            bool enableVertical = hasDirection && windParam.IsEnableVertical && hasVerticalCycle;",
+        "            bool enableHorizontal = hasDirection && windParam.IsEnableHorizontal && hasHorizontalCycle;",
+        "",
+        "            // The container flags only stand in for an axis this key left unset while still",
+        "            // authoring a usable cycle; a key that disables both oscillations never inherits them.",
+        "            if (waveAuthored)",
+        "            {",
+        "                if (!enableVertical && hasDirection && hasVerticalCycle && _springData != null)",
+        "                    enableVertical = _springData.EnableVerticalWind;",
+        "                if (!enableHorizontal && hasDirection && hasHorizontalCycle && _springData != null)",
+        "                    enableHorizontal = _springData.EnableHorizontalWind;",
+        "            }"
+      ]
+    ],
+    [
+      851,
+      4,
+      [
+        "            float verticalWindPhase = enableVertical ? (_windTime * Mathf.PI * 2.0f) / verticalCycle : 0.0f;",
+        "            float horizontalWindPhase = enableHorizontal ? (_windTime * Mathf.PI * 2.0f) / horizontalCycle : 0.0f;"
+      ]
+    ],
+    [
+      866,
+      0,
+      [
+        "            // A key that authored no oscillation but did author a direction blows steadily; a key",
+        "            // that authored neither produces no wind at all.",
+        "            Vector3 steadyWindDir = !waveAuthored && hasDirection ? direction.normalized : Vector3.zero;",
+        ""
+      ]
+    ],
+    [
+      874,
+      2,
+      [
+        "                enableVertical,",
+        "                enableHorizontal,",
+        "                steadyWindDir);"
+      ]
+    ],
+    [
+      899,
+      1,
+      [
+        "        /// <summary>",
+        "        /// Re-applies the runtime scale to the bone targets and the authored collision data to the",
+        "        /// radii. <paramref name=\"bodyScale\"/> is the posed skeleton scale; <paramref name=\"legacyScale\"/>",
+        "        /// is the scale the cloth asset was authored at (<see cref=\"CySpringController.DEFAULT_CLOTH_AUTHORING_SCALE\"/>",
+        "        /// for the unscaled prefabs this project loads).",
+        "        /// </summary>",
+        "        public void ResetScale(float bodyScale, float addScale, bool isUpdateScale, float legacyScale)"
+      ]
+    ],
+    [
+      910,
+      1,
+      [
+        "                root.ResetScale(root.IsAddSpring ? addScale : bodyScale, isUpdateScale, legacyScale);"
+      ]
+    ],
+    [
+      1044,
+      0,
+      [
+        "        /// <summary>",
+        "        /// Enables or disables one authored chara collider at runtime. Both the runtime entry and the",
+        "        /// native slot the plugin reads are updated, so a disabled collider stops solving immediately",
+        "        /// and a re-enabled one resumes on the next simulation step.",
+        "        /// </summary>"
+      ]
+    ],
+    [
+      1049,
+      0,
+      [
+        "",
+        "            CySpringCollisionRuntimeData runtime = _charaCollisionArray[index];",
+        "            if (runtime == null)",
+        "                return;",
+        "",
+        "            runtime.IsEnable = isEnable;",
+        "",
+        "            if (_nativeCollisionArray == null || index >= _nativeCollisionArray.Length)",
+        "                return;",
+        "",
+        "            _nativeCollisionArray[index].IsEnableBool =",
+        "                isEnable",
+        "                && runtime.CollisionType != CySpringCollisionData.CollisionType.None",
+        "                && runtime.Radius > 0.0f;"
+      ]
+    ],
+    [
+      1226,
+      0,
+      [
+        "            private Vector3 _steadyWindDir;"
+      ]
+    ],
+    [
+      1236,
+      0,
+      [
+        "            public Vector3 SteadyWindDir => _steadyWindDir;"
+      ]
+    ],
+    [
+      1246,
+      1,
+      [
+        "                bool enableHorizontalWind,",
+        "                Vector3 steadyWindDir)"
+      ]
+    ],
+    [
+      1257,
+      0,
+      [
+        "                _steadyWindDir = steadyWindDir;"
+      ]
+    ]
+  ]
+}

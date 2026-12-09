@@ -1,0 +1,60 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/UmaSceneController.cs",
+  "base_sha256_lf": "d2a29908e5b0835237671de34c34aee6fdadaf4f36bf71fc94e0b12f08021fc4",
+  "target_sha256_lf": "6af9eb075445b36162cfc001700ccec68091a657f93c23200167615f4c5a4700",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      40,
+      9,
+      [
+        "        UmaYuSplash.Dismiss();",
+        "        UmaYuBootScreen.Dismiss();"
+      ]
+    ],
+    [
+      56,
+      2,
+      [
+        "        // Wait until the scene fully loads",
+        "        yield return new WaitUntil(() => asyncLoad.isDone);"
+      ]
+    ],
+    [
+      62,
+      2,
+      [
+        "        if (currentScene.isLoaded)",
+        "        {",
+        "            AsyncOperation asyncUnLoad = SceneManager.UnloadSceneAsync(currentScene);",
+        "            yield return new WaitUntil(() => asyncUnLoad.isDone);",
+        "        }"
+      ]
+    ],
+    [
+      66,
+      4,
+      []
+    ],
+    [
+      74,
+      1,
+      [
+        "        if (UmaYuBootScreen.Instance != null)",
+        "        {",
+        "            UmaYuBootScreen.Instance.UpdateProgress(curren, target, message);",
+        "        }",
+        "",
+        "        // Hide legacy LoadingProgressPanel in both bridge and manual modes",
+        "        if (LoadingProgressPanel != null)"
+      ]
+    ],
+    [
+      77,
+      13,
+      []
+    ]
+  ]
+}

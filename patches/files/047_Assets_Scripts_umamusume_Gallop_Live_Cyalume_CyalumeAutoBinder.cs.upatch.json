@@ -1,0 +1,42 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Cyalume/CyalumeAutoBinder.cs",
+  "base_sha256_lf": "c994f7414d5311bf630c979fe7df7fed52ad56e25d40d0316484313ccefe175b",
+  "target_sha256_lf": "6cc383b3e83cf606a5626f8c88134b3c15fe9963188ad046c7b24c21e0acc159",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      144,
+      3,
+      [
+        "        var assetHolders = GetComponentsInChildren<AssetHolder>(true);",
+        "        if (assetHolders != null && assetHolders.Length > 0)",
+        "        {",
+        "            foreach (var h in assetHolders)",
+        "            {",
+        "                if (h != null && h.gameObject.name.IndexOf(\"cyalume\", System.StringComparison.OrdinalIgnoreCase) >= 0)",
+        "                    return h.gameObject;",
+        "            }",
+        "            return assetHolders[0].gameObject;",
+        "        }"
+      ]
+    ],
+    [
+      148,
+      3,
+      [
+        "        var globalHolders = FindObjectsOfType<AssetHolder>(true);",
+        "        if (globalHolders != null && globalHolders.Length > 0)",
+        "        {",
+        "            foreach (var h in globalHolders)",
+        "            {",
+        "                if (h != null && h.gameObject.name.IndexOf(\"cyalume\", System.StringComparison.OrdinalIgnoreCase) >= 0)",
+        "                    return h.gameObject;",
+        "            }",
+        "            return globalHolders[0].gameObject;",
+        "        }"
+      ]
+    ]
+  ]
+}

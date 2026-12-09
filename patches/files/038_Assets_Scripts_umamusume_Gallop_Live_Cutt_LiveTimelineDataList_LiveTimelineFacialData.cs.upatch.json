@@ -1,0 +1,45 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineFacialData.cs",
+  "base_sha256_lf": "2ca2f401911b3912ba642015f76abf5f1beacc7f87461d531b3d20098bbecff6",
+  "target_sha256_lf": "1e58b8b97ca6806f0b1d9b71fbefe05d293b9f795b1f721357abea3035646e0e",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      179,
+      0,
+      [
+        "\tpublic class LiveTimelineKeyTailMotionData : LiveTimelineKey",
+        "\t{",
+        "\t\tpublic override LiveTimelineKeyDataType dataType",
+        "    \t{",
+        "        \tget { return LiveTimelineKeyDataType.TailMotion; }",
+        "    \t}",
+        "",
+        "\t\t// These field names are the shipped CUTT names: the facial asset carries its own serialized",
+        "\t\t// type tree, so values are bound by name and must not be renamed to the camelCase style the",
+        "\t\t// neighbouring key types use.",
+        "\t\tpublic bool UseTailRandomMotion;",
+        "\t\tpublic int MotionIndex;",
+        "\t\tpublic bool IsTimescaleDisabled;",
+        "\t}",
+        "",
+        "\t[System.Serializable]",
+        "\tpublic class LiveTimelineKeyTailMotionDataList : LiveTimelineKeyDataListTemplate<LiveTimelineKeyTailMotionData>",
+        "\t{",
+        "",
+        "\t}",
+        "",
+        "\t[System.Serializable]"
+      ]
+    ],
+    [
+      188,
+      0,
+      [
+        "\t\tpublic LiveTimelineKeyTailMotionDataList tailMotionKeys; // 0x48"
+      ]
+    ]
+  ]
+}

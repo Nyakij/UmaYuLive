@@ -1,0 +1,17 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/uGIF/CaptureToGIFCustom.cs",
+  "base_sha256_lf": "9bca0202120e07a95abcf7ce30a8ffc5d8cafa52bcf92b9183aa7e1123620ef9",
+  "target_sha256_lf": "f1f729ed0bc16ffc1e1ee67598ca6a40f502a6b36e24eb8b321b62a2c0f01f47",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      46,
+      1,
+      [
+        "            string fileName = fileDirectory + string.Format(\"UmaYuLive_{0}\", DateTime.Now.ToString(\"yyyy-MM-dd_HH-mm-ss-fff\"));"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/Screenshot.cs",
+  "base_sha256_lf": "6439e16840acb985a3414b087f817ec2bc684fab928e8dc095abcdafe5007214",
+  "target_sha256_lf": "17121a3f533b7d9d4e23decbcb4a02d9ccfd3f8055406a6682c000f5186584d9",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      36,
+      1,
+      [
+        "        string fileName = fileDirectory + string.Format(\"UmaYuLive_{0}\", DateTime.Now.ToString(\"yyyy-MM-dd_HH-mm-ss-fff\"));"
+      ]
+    ],
+    [
+      123,
+      1,
+      [
+        "        string folderName = string.Format(\"UmaYuLive_{0}\", DateTime.Now.ToString(\"yyyy-MM-dd_HH-mm-ss-fff\"));"
+      ]
+    ]
+  ]
+}

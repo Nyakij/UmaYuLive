@@ -1,0 +1,24 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "ProjectSettings/ProjectSettings.asset",
+  "base_sha256_lf": "458bcbc5b14b4bfd9883832f4a52cc0299acfcd395d3245415c6ae169a42814a",
+  "target_sha256_lf": "ec14c29e51f9cb3241e9606650bfe611864032d0874ff7d69e42f5c828dda19d",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      15,
+      1,
+      [
+        "  productName: UmaYu Live"
+      ]
+    ],
+    [
+      19,
+      1,
+      [
+        "  m_ShowUnitySplashScreen: 0"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,681 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/UmaContainerCharacter.cs",
+  "base_sha256_lf": "94a4d4f533556ad124c90909739831327c0c9708ee225f3c4df29b2eed5f052c",
+  "target_sha256_lf": "f69b1e036ecc0e8badbc2723e0fdaf5719caeec9bc2000d5d5bd716b813a446b",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      37,
+      0,
+      [
+        "",
+        "    /// <summary>",
+        "    /// Local Euler angles of the Position bone sampled directly from the body AnimationClip",
+        "    /// on the current frame (before FormationOffset LocalRotationY is applied).",
+        "    /// </summary>",
+        "    public Vector3 AnimatedPositionLocalEuler = Vector3.zero;"
+      ]
+    ],
+    [
+      188,
+      0,
+      [
+        "",
+        "        if (Tail != null)",
+        "        {",
+        "            var bodyTailCtrl = Body.transform.Find(\"Position/Hip/Tail_Ctrl\");",
+        "            if (bodyTailCtrl != null)",
+        "            {",
+        "                bodyTailCtrl.SetParent(null);",
+        "                bodyTailCtrl.name = \"_destroyed_Tail_Ctrl\";",
+        "                Destroy(bodyTailCtrl.gameObject);",
+        "            }",
+        "        }",
+        ""
+      ]
+    ],
+    [
+      189,
+      1,
+      [
+        "        var bodyBones = new Dictionary<string, Transform>();",
+        "        if (bodySkinnedMeshRenderer != null && bodySkinnedMeshRenderer.bones != null)",
+        "        {",
+        "            foreach (var b in bodySkinnedMeshRenderer.bones)",
+        "            {",
+        "                if (b != null && !bodyBones.ContainsKey(b.name))",
+        "                    bodyBones[b.name] = b.transform;",
+        "            }",
+        "        }",
+        "        foreach (var t in Body.GetComponentsInChildren<Transform>(true))",
+        "        {",
+        "            if (t != null && !bodyBones.ContainsKey(t.name))",
+        "                bodyBones[t.name] = t;",
+        "        }"
+      ]
+    ],
+    [
+      191,
+      1,
+      [
+        "        if (Tail == null)",
+        "        {",
+        "            var bodyTailCtrl = Body.transform.Find(\"Position/Hip/Tail_Ctrl\");",
+        "            if (bodyTailCtrl != null)",
+        "                emptyBones.Add(bodyTailCtrl);",
+        "        }"
+      ]
+    ],
+    [
+      211,
+      1,
+      [
+        "                if (child.name == \"Position\")",
+        "                {",
+        "                    CleanOrphanPositionBones(child, bodyBones, emptyBones);",
+        "                }",
+        "                else",
+        "                {",
+        "                    child.SetParent(child.name.Contains(\"info\") ? eyes.transform : transform);",
+        "                }"
+      ]
+    ],
+    [
+      220,
+      1,
+      [
+        "            if (hairskin)",
+        "            {",
+        "                MergeBone(hairskin, bodyBones, ref emptyBones);",
+        "            }"
+      ]
+    ],
+    [
+      224,
+      1,
+      [
+        "                if (child.name == \"Position\")",
+        "                {",
+        "                    CleanOrphanPositionBones(child, bodyBones, emptyBones);",
+        "                }",
+        "                else",
+        "                {",
+        "                    child.SetParent(transform);",
+        "                }"
+      ]
+    ],
+    [
+      233,
+      1,
+      [
+        "            if (tailskin)",
+        "            {",
+        "                MergeBone(tailskin, bodyBones, ref emptyBones);",
+        "            }"
+      ]
+    ],
+    [
+      237,
+      1,
+      [
+        "                if (child.name == \"Position\")",
+        "                {",
+        "                    CleanOrphanPositionBones(child, bodyBones, emptyBones);",
+        "                }",
+        "                else",
+        "                {",
+        "                    child.SetParent(transform);",
+        "                }"
+      ]
+    ],
+    [
+      243,
+      1,
+      [
+        "        emptyBones.ForEach(a =>",
+        "        {",
+        "            if (a)",
+        "            {",
+        "                a.SetParent(null);",
+        "                a.name = \"_destroyed_\" + a.name;",
+        "                Destroy(a.gameObject);",
+        "            }",
+        "        });"
+      ]
+    ],
+    [
+      287,
+      1,
+      [
+        "                        Toggle = (UI != null && UI.UmaContainerTogglePrefab != null && UI.ModelSettings != null && UI.ModelSettings.MaterialsList != null)",
+        "                            ? Instantiate(UI.UmaContainerTogglePrefab, UI.ModelSettings.MaterialsList.content)",
+        "                            : null"
+      ]
+    ],
+    [
+      289,
+      2,
+      [
+        "                    if (matHlp.Toggle != null)",
+        "                    {",
+        "                        matHlp.Toggle.Name = mat.name;",
+        "                        matHlp.Toggle.Toggle.onValueChanged.AddListener((value) => { Debug.Log(\"e\"); matHlp.ToggleMaterials(value); });",
+        "                    }"
+      ]
+    ],
+    [
+      334,
+      1,
+      [
+        "        emptyBones.ForEach(a =>",
+        "        {",
+        "            if (a)",
+        "            {",
+        "                a.SetParent(null);",
+        "                a.name = \"_destroyed_\" + a.name;",
+        "                Destroy(a.gameObject);",
+        "            }",
+        "        });"
+      ]
+    ],
+    [
+      359,
+      1,
+      [
+        "        if (from.rootBone != null && targetBones.TryGetValue(from.rootBone.name, out Transform rootbone))"
+      ]
+    ],
+    [
+      362,
+      2,
+      [
+        "        }",
+        "        Transform[] tmpBone = new Transform[from.bones.Length];",
+        "        for (int i = 0; i < tmpBone.Length; i++)",
+        "        {",
+        "            if (from.bones[i] != null && targetBones.TryGetValue(from.bones[i].name, out Transform targetbone))"
+      ]
+    ],
+    [
+      365,
+      1,
+      [
+        "                tmpBone[i] = targetbone;",
+        "                from.bones[i].position = targetbone.position;",
+        "                while (from.bones[i].transform.childCount > 0)"
+      ]
+    ],
+    [
+      367,
+      7,
+      [
+        "                    from.bones[i].transform.GetChild(0).SetParent(targetbone);"
+      ]
+    ],
+    [
+      375,
+      1,
+      [
+        "                emptyBones.Add(from.bones[i]);",
+        "            }",
+        "            else",
+        "            {",
+        "                tmpBone[i] = from.bones[i];",
+        "            }",
+        "        }",
+        "        from.bones = tmpBone;",
+        "    }",
+        "",
+        "    private static void CleanOrphanPositionBones(Transform orphanRoot, Dictionary<string, Transform> bodyBones, List<Transform> emptyBones)",
+        "    {",
+        "        if (orphanRoot == null)",
+        "            return;",
+        "",
+        "        Transform[] allTransforms = orphanRoot.GetComponentsInChildren<Transform>(true);",
+        "        for (int i = allTransforms.Length - 1; i >= 0; i--)",
+        "        {",
+        "            Transform t = allTransforms[i];",
+        "            if (t == null || t == orphanRoot)",
+        "                continue;",
+        "",
+        "            if (bodyBones.TryGetValue(t.name, out Transform targetBone) && targetBone != t)",
+        "            {",
+        "                while (t.childCount > 0)"
+      ]
+    ],
+    [
+      377,
+      1,
+      [
+        "                    Transform child = t.GetChild(0);",
+        "                    child.SetParent(targetBone);"
+      ]
+    ],
+    [
+      379,
+      0,
+      [
+        "                emptyBones.Add(t);"
+      ]
+    ],
+    [
+      380,
+      1,
+      []
+    ],
+    [
+      382,
+      1,
+      [
+        "",
+        "        if (bodyBones.TryGetValue(\"Position\", out Transform bodyPosition) && bodyPosition != orphanRoot)",
+        "        {",
+        "            while (orphanRoot.childCount > 0)",
+        "            {",
+        "                orphanRoot.GetChild(0).SetParent(bodyPosition);",
+        "            }",
+        "        }",
+        "",
+        "        emptyBones.Add(orphanRoot);",
+        "        orphanRoot.SetParent(null);"
+      ]
+    ],
+    [
+      445,
+      0,
+      [
+        "        if (_cySpringLoaded && _cySpringController != null)",
+        "            return;",
+        ""
+      ]
+    ],
+    [
+      499,
+      0,
+      [
+        "        // The cloth prefabs are authored unscaled and receive the height scale from the posed",
+        "        // skeleton, so the authoring scale stays 1.0 while `BodyScale` reaches the solver through",
+        "        // GetCySpringCorrectScale() (root bone targets) and each collider's lossyScale."
+      ]
+    ],
+    [
+      508,
+      3,
+      [
+        "            CySpringController.DEFAULT_CLOTH_AUTHORING_SCALE,",
+        "            CySpringController.DEFAULT_CLOTH_AUTHORING_SCALE,",
+        "            CySpringController.DEFAULT_CLOTH_AUTHORING_SCALE"
+      ]
+    ],
+    [
+      609,
+      0,
+      [
+        "    /// <summary>Variant token every authored skirt parameter bundle name carries (<c>ast_bdy0001_skirt00</c>).</summary>",
+        "    private const string SkirtVariantToken = \"skirt\";",
+        "",
+        "    /// <summary>",
+        "    /// Tie-break order for skirt parameter variants. A dress ships the same bone layout in three variants",
+        "    /// (00 = Race/wide stride, 01 = Live/tight, 02 = Home), so the bone-match score ties for all of them and",
+        "    /// only the render mode can decide which one is correct.",
+        "    /// </summary>",
+        "    private static readonly int[] SkirtVariantPreferenceLive = { 1, 2, 0 };",
+        "    private static readonly int[] SkirtVariantPreferenceRace = { 0, 1, 2 };",
+        ""
+      ]
+    ],
+    [
+      619,
+      0,
+      [
+        "        int bestRank = int.MaxValue;"
+      ]
+    ],
+    [
+      639,
+      0,
+      [
+        "            int variant = GetSkirtVariantIndex(entry.Name);",
+        "            int rank = GetSkirtVariantRank(variant, IsLive);"
+      ]
+    ],
+    [
+      640,
+      1,
+      [
+        "            bool isBetter =",
+        "                score > bestScore ||",
+        "                (score == bestScore && hasCharaOverride && !bestHasCharaOverride) ||",
+        "                (score == bestScore && hasCharaOverride == bestHasCharaOverride && rank < bestRank);",
+        "",
+        "            if (isBetter)"
+      ]
+    ],
+    [
+      645,
+      0,
+      [
+        "                bestRank = rank;"
+      ]
+    ],
+    [
+      649,
+      1,
+      [
+        "                $\"score={score}, charaOverride={hasCharaOverride}, variant={variant}, rank={rank}, \" +",
+        "                $\"entry={entry.Name}\");",
+        "        }",
+        "",
+        "        if (best != null)",
+        "        {",
+        "            Debug.Log(",
+        "                $\"[UmaContainerCharacter] Skirt variant selected: {best.name} \" +",
+        "                $\"(mode={(IsLive ? \"live\" : \"race\")}, rank={bestRank})\");"
+      ]
+    ],
+    [
+      653,
+      0,
+      [
+        "    }",
+        "",
+        "    /// <summary>",
+        "    /// Trailing numeric variant of a skirt parameter bundle name (<c>ast_bdy0001_skirt00</c> → <c>0</c>),",
+        "    /// or <c>-1</c> when the name carries no variant suffix.",
+        "    /// </summary>",
+        "    private static int GetSkirtVariantIndex(string entryName)",
+        "    {",
+        "        if (string.IsNullOrEmpty(entryName))",
+        "            return -1;",
+        "",
+        "        int skirt = entryName.LastIndexOf(SkirtVariantToken, StringComparison.OrdinalIgnoreCase);",
+        "        if (skirt < 0)",
+        "            return -1;",
+        "",
+        "        int index = skirt + SkirtVariantToken.Length;",
+        "        if (index < entryName.Length && entryName[index] == '_')",
+        "            index++;",
+        "",
+        "        int start = index;",
+        "        int value = 0;",
+        "",
+        "        while (index < entryName.Length && char.IsDigit(entryName[index]))",
+        "        {",
+        "            value = (value * 10) + (entryName[index] - '0');",
+        "            index++;",
+        "        }",
+        "",
+        "        return index > start ? value : -1;",
+        "    }",
+        "",
+        "    /// <summary>",
+        "    /// Rank of a skirt variant for the render mode; lower wins. Unknown variants rank behind every",
+        "    /// preferred one, so a name without a suffix never beats an authored live/race variant.",
+        "    /// </summary>",
+        "    private int GetSkirtVariantRank(int variant, bool isLive)",
+        "    {",
+        "        int[] preference = isLive ? SkirtVariantPreferenceLive : SkirtVariantPreferenceRace;",
+        "",
+        "        for (int i = 0; i < preference.Length; i++)",
+        "        {",
+        "            if (preference[i] == variant)",
+        "                return i;",
+        "        }",
+        "",
+        "        return preference.Length;"
+      ]
+    ],
+    [
+      830,
+      0,
+      [
+        "        string name = container.name.ToLowerInvariant();"
+      ]
+    ],
+    [
+      831,
+      1,
+      [
+        "        if (path.Contains(\"tail\") || path.Contains(\"pfb_tail\") || name.Contains(\"tail\") || name.Contains(\"pfb_tail\"))"
+      ]
+    ],
+    [
+      834,
+      1,
+      [
+        "        if (path.Contains(\"bust\") || path.Contains(\"breast\") || path.Contains(\"mune\") ||",
+        "            name.Contains(\"bust\") || name.Contains(\"breast\") || name.Contains(\"mune\"))"
+      ]
+    ],
+    [
+      837,
+      1,
+      [
+        "        if (path.Contains(\"pfb_chr\") || path.Contains(\"/chr\") || path.Contains(\"head\") || path.Contains(\"hair\") || path.Contains(\"ear\") ||",
+        "            name.Contains(\"pfb_chr\") || name.StartsWith(\"chr\") || name.Contains(\"_chr\") || name.Contains(\"head\") || name.Contains(\"hair\") || name.Contains(\"ear\"))"
+      ]
+    ],
+    [
+      840,
+      1,
+      [
+        "        if (path.Contains(\"pfb_bdy\") || path.Contains(\"/bdy\") || path.Contains(\"body\") || path.Contains(\"skirt\") ||",
+        "            name.Contains(\"pfb_bdy\") || name.StartsWith(\"bdy\") || name.Contains(\"_bdy\") || name.Contains(\"body\") || name.Contains(\"skirt\"))",
+        "            return 1;",
+        "",
+        "        if (path.Contains(\"cloth\") || name.Contains(\"cloth\"))"
+      ]
+    ],
+    [
+      885,
+      1,
+      [
+        "        if (name.Contains(\"tail\") || name.Contains(\"sp_hi_tail\"))"
+      ]
+    ],
+    [
+      888,
+      1,
+      [
+        "        if (name.Contains(\"bust\") || name.Contains(\"breast\") || name.Contains(\"mune\") || name.Contains(\"sp_ch_mune\"))"
+      ]
+    ],
+    [
+      891,
+      1,
+      [
+        "        if (name.Contains(\"sp_he_\") || name.Contains(\"head\") || name.Contains(\"hair\") || name.Contains(\"ear\") ||",
+        "            name.Contains(\"ahoge\") || name.Contains(\"ponytail\") || name.Contains(\"twintail\") || name.Contains(\"braid\"))"
+      ]
+    ],
+    [
+      894,
+      1,
+      [
+        "        if (name.Contains(\"sp_sk_\") || name.Contains(\"sp_bo_\") || name.Contains(\"sp_bd_\") ||",
+        "            name.Contains(\"skirt\") || name.Contains(\"cloth\") || name.Contains(\"body\"))"
+      ]
+    ],
+    [
+      933,
+      0,
+      [
+        "    public CySpringController CySpringController => _cySpringController;",
+        "",
+        "    /// <summary>",
+        "    /// Opt-in hierarchical <c>DynamicRatio</c> for clips that animate the tail bones themselves",
+        "    /// (`Tail_Ctrl`, `Sp_Hi_Tail0_B_*`): the root follows the authored animation while the middle",
+        "    /// and tip bones simulate physics. Live 3D choreography authors no tail curves, so live",
+        "    /// characters keep the authored ratio of 1.0 and the tail is simulated in full.",
+        "    /// </summary>",
+        "    public void ApplyTailDynamicsHierarchy(float b00 = 0.15f, float b01 = 0.35f, float b02 = 0.65f, float b03 = 0.85f, float b04 = 1.0f)",
+        "    {",
+        "        if (_cySpringController != null)",
+        "        {",
+        "            _cySpringController.ApplyTailDynamicsHierarchy(b00, b01, b02, b03, b04);",
+        "        }",
+        "    }",
+        ""
+      ]
+    ],
+    [
+      935,
+      1,
+      [
+        "        if (!IsLive || IsMini) return;",
+        "",
+        "        if (!_cySpringLoaded)",
+        "        {",
+        "            LoadPhysics();",
+        "        }",
+        "",
+        "        if (_cySpringController != null)",
+        "        {",
+        "            // Live 3D choreography moves the character through the stage (`FormationOffset`), so the",
+        "            // solver must see the real world position and yaw or that travel carries no inertia.",
+        "            _cySpringController.SetOwnerMotionInertia(true);",
+        "            _cySpringController.Reset();",
+        "        }"
+      ]
+    ],
+    [
+      945,
+      0,
+      [
+        "    }",
+        "",
+        "    /// <summary>",
+        "    /// Full reset followed by a bounded 60 Hz warm-up. Used when the timeline warps a character to a",
+        "    /// new stage position on a cut: the cloth restarts from the pre-warp pose, so it must settle into",
+        "    /// a natural hang immediately instead of whipping across the stage on the following frame.",
+        "    /// </summary>",
+        "    public void ResetDynamicBoneWithWarmUp(float warmUpTime = CySpringController.DEFAULT_WARMUPTIME)",
+        "    {",
+        "        if (IsMini)",
+        "            return;",
+        "",
+        "        if (_cySpringController != null)",
+        "        {",
+        "            _cySpringController.Reset();",
+        "            _cySpringController.ReserveWarmingUpCySpring(warmUpTime);",
+        "        }",
+        "    }",
+        "",
+        "    /// <summary>",
+        "    /// Applies the authored CUTT <c>charaWind</c> time to the cloth. Passing <c>null</c> turns wind off",
+        "    /// for every part, which is the state every song without that track must stay in.",
+        "    /// </summary>",
+        "    public void SetCySpringWind(CySpringWindParam windParam)",
+        "    {",
+        "        if (_cySpringController == null)",
+        "            return;",
+        "",
+        "        if (windParam == null)",
+        "            _cySpringController.EndWind();",
+        "        else",
+        "            _cySpringController.BeginWind(windParam);",
+        "    }",
+        "",
+        "    /// <summary>Scales the authored cloth gravity, e.g. the lazily floating look of a slow song.</summary>",
+        "    public void SetCySpringGravityScale(float scale)",
+        "    {",
+        "        _cySpringController?.SetGravityScale(scale);",
+        "    }",
+        "",
+        "    /// <summary>",
+        "    /// Applies the authored <c>charaMotionNoiseKeys</c> gravity override of this slot: a",
+        "    /// whole-character multiplier plus, for a <c>cySpringGravityScaleType == 2</c> slot, the multiplier",
+        "    /// of one bone-prefixed cloth rig only (<c>Sp_Hi_CSkirt</c> in Song <c>#1006</c>).",
+        "    /// </summary>",
+        "    public void SetCySpringGravityOverride(float wholeScale, string bonePrefix, float boneScale)",
+        "    {",
+        "        _cySpringController?.ApplyTimelineGravityOverride(wholeScale, bonePrefix, boneScale);",
+        "    }",
+        "",
+        "    /// <summary>Enables or disables the skirt expression of this slot from the CUTT timeline.</summary>",
+        "    public void SetCySpringSkirtEnabled(bool isEnabled)",
+        "    {",
+        "        _cySpringController?.SetTimelineSkirtEnabled(isEnabled);",
+        "    }",
+        "",
+        "    /// <summary>Forwards the authored <c>cySpringExpression*</c> collision offsets of this slot.</summary>",
+        "    public void SetCySpringSkirtExpressionOverride(",
+        "        float kneeCollisionRadiusOffset,",
+        "        float ankleCollisionRadiusOffset,",
+        "        float influenceAngleOffset,",
+        "        float influenceMaxAngleOffset)",
+        "    {",
+        "        _cySpringController?.SetTimelineSkirtExpressionOverride(",
+        "            kneeCollisionRadiusOffset,",
+        "            ankleCollisionRadiusOffset,",
+        "            influenceAngleOffset,",
+        "            influenceMaxAngleOffset);",
+        "    }",
+        "",
+        "    /// <summary>",
+        "    /// Drops every cloth override the CUTT timeline applied (gravity, skirt enable and skirt collision",
+        "    /// offsets) back to the authored data. Used on seek and teardown so a restart never inherits the",
+        "    /// previous key frame's overrides.",
+        "    /// </summary>",
+        "    public void ResetCySpringTimelineOverrides()",
+        "    {",
+        "        if (_cySpringController == null)",
+        "            return;",
+        "",
+        "        _cySpringController.ApplyTimelineGravityOverride(1.0f, null, 1.0f);",
+        "        _cySpringController.SetTimelineSkirtEnabled(true);",
+        "        _cySpringController.SetTimelineSkirtExpressionOverride(0.0f, 0.0f, 0.0f, 0.0f);",
+        "    }",
+        "",
+        "    public void SetCySpringRate(float rate)",
+        "    {",
+        "        if (_cySpringController != null)",
+        "        {",
+        "            _cySpringController.SpringRate = rate > 0f ? rate : 1.0f;",
+        "        }",
+        "    }",
+        "",
+        "    public void StepPhysics(float dt)",
+        "    {",
+        "        if (EnablePhysics && _cySpringLoaded && _cySpringController != null)",
+        "        {",
+        "            // A warp requested by the timeline warms the cloth up against the pose of this frame.",
+        "            _cySpringController.TryUpdateWarmUp();",
+        "",
+        "            if (dt > 0.0001f)",
+        "            {",
+        "                _cySpringController.BeginSimulation(dt, false);",
+        "                _cySpringController.EndSimulation();",
+        "            }",
+        "        }",
+        "",
+        "        UpdateFaceLightRuntime();"
+      ]
+    ],
+    [
+      959,
+      1,
+      [
+        "        if (IsMini || IsLive)"
+      ]
+    ],
+    [
+      1141,
+      1,
+      [
+        "        if (IsLive)",
+        "        {",
+        "            // Live dance clips fully own the spine/head bones; LookAtIK would bend them",
+        "            // away from the authored dance and shift the camera targeting bones.",
+        "            if (IK && IK.enabled)",
+        "            {",
+        "                IK.enabled = false;",
+        "            }",
+        "        }",
+        "        else if (TrackTarget && EnableEyeTracking && !isAnimatorControl)"
+      ]
+    ]
+  ]
+}

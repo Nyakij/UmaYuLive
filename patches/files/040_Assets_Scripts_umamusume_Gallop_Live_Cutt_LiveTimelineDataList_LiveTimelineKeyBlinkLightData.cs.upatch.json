@@ -1,0 +1,39 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineKeyBlinkLightData.cs",
+  "base_sha256_lf": "ac666d5df74b00fd0b9266455291eafece46360e1833d201fadc07644f976c11",
+  "target_sha256_lf": "984b96c179630d50c5eaf6d15acba7f0c297daeb34277740150f02c2da365f05",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      43,
+      0,
+      [
+        "",
+        "        [NonSerialized] private bool[] _reverseHueBuffer;",
+        "        [NonSerialized] private int[] _reverseHueSource;",
+        "",
+        "        /// <summary>Returns the reverse-hue flags as a bool array, converting at most once per",
+        "        /// source array so the per-frame blink-light update never allocates.</summary>",
+        "        public bool[] GetReverseHueArray()",
+        "        {",
+        "            int[] source = isReverseHueArray;",
+        "            if (source == null)",
+        "                return null;",
+        "",
+        "            if (_reverseHueBuffer != null && ReferenceEquals(_reverseHueSource, source))",
+        "                return _reverseHueBuffer;",
+        "",
+        "            bool[] buffer = new bool[source.Length];",
+        "            for (int i = 0; i < source.Length; i++)",
+        "                buffer[i] = source[i] != 0;",
+        "",
+        "            _reverseHueBuffer = buffer;",
+        "            _reverseHueSource = source;",
+        "            return buffer;",
+        "        }"
+      ]
+    ]
+  ]
+}

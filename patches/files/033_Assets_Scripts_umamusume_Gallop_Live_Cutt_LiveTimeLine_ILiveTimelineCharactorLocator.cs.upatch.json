@@ -1,0 +1,31 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimeLine/ILiveTimelineCharactorLocator.cs",
+  "base_sha256_lf": "3edc16ecc629829fbb6024190f515c57cc7d052507c7621d526f1ebcf49c5616",
+  "target_sha256_lf": "17b603dc406a2ba59a53e738eb529eeb7a2007b50c9ccc5cb8bd89b65a413f6f",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      9,
+      0,
+      [
+        "        Vector3 liveCharaStandOriginPosition { get; set; }"
+      ]
+    ],
+    [
+      24,
+      0,
+      [
+        "        Vector3 liveCharaConstHeightFootPosition { get; }"
+      ]
+    ],
+    [
+      40,
+      0,
+      [
+        "        Vector3 liveCharaFormationOffset { get; set; }"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Cyspring/CySpringWindParam.cs",
+  "base_sha256_lf": "52e41dc85a3e50db567fc210e526d6c467a450a47010c151a93fb9a8f3583fb9",
+  "target_sha256_lf": "6a43ea89f30d51a7a45147c8e907957ac8e3d183cd22f65fb534e717a6d02f83",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      8,
+      0,
+      [
+        "        /// <summary>Squared length below which an authored direction counts as \"no direction\".</summary>",
+        "        private const float MIN_DIRECTION_SQR = 1e-6f;",
+        ""
+      ]
+    ],
+    [
+      161,
+      0,
+      [
+        "        /// <summary>",
+        "        /// Resolves the authored wind basis into world space. A key that authors no direction at all",
+        "        /// must produce no wind: substituting <see cref=\"Vector3.forward\"/> (the previous behaviour)",
+        "        /// turned silent zero-vector keys into full-strength +Z wind on every cloth chain.",
+        "        /// </summary>"
+      ]
+    ],
+    [
+      163,
+      0,
+      [
+        "            if (!IsFinite(_direction) || _direction.sqrMagnitude <= MIN_DIRECTION_SQR)",
+        "            {",
+        "                direction = Vector3.zero;",
+        "                right = Vector3.zero;",
+        "                return;",
+        "            }",
+        ""
+      ]
+    ],
+    [
+      174,
+      0,
+      [
+        "        }",
+        "",
+        "        private static bool IsFinite(Vector3 value)",
+        "        {",
+        "            return !float.IsNaN(value.x) && !float.IsInfinity(value.x)",
+        "                && !float.IsNaN(value.y) && !float.IsInfinity(value.y)",
+        "                && !float.IsNaN(value.z) && !float.IsInfinity(value.z);"
+      ]
+    ]
+  ]
+}

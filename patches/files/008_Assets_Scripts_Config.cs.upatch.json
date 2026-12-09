@@ -1,0 +1,32 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/Config.cs",
+  "base_sha256_lf": "df544d8c4e06caca6804be6f765155917862a7df2df164c9bb11df5eadf44141",
+  "target_sha256_lf": "f8497ba8e0db9473b8ed3af6dc85ac5974223f42416e257face32ceda939730f",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      46,
+      1,
+      [
+        "    public string TargetFrameRateTip = \"Limits application frame rate. Available values: 120, 60, 30\";"
+      ]
+    ],
+    [
+      237,
+      1,
+      [
+        "        switch (TargetFrameRate)",
+        "        {",
+        "            case 30:",
+        "                return 30;",
+        "            case 120:",
+        "                return 120;",
+        "            default:",
+        "                return 60;",
+        "        }"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/uv scroll light/UVScrollLightController.cs",
+  "base_sha256_lf": "fbbffe5f1eb5acbe5f8f86edaca696b9b7dcdee92cb08c8abea0b19f4a2ac154",
+  "target_sha256_lf": "07b42d22e34f10b601ff8fdffa909b954dcfda5867fd074e9a6da42e69ab7f46",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      13,
+      0,
+      [
+        "        /// <summary>Texture property used when the controller was created without one.</summary>",
+        "        private const string DefaultMainTexProperty = \"_MainTex\";",
+        "",
+        "        // Uniform names the audited `StageLightAdd1_UVAlphaMask*` stage shaders declare for their",
+        "        // animated UV scroll; the driver's configurable property names exist on no stage material.",
+        "        private const string UvScrollXProperty = \"_UVScrollX\";",
+        "        private const string UvScrollYProperty = \"_UVScrollY\";",
+        "        private const string UvScrollOffsetXProperty = \"_UVScrollOffsetX\";",
+        "        private const string UvScrollOffsetYProperty = \"_UVScrollOffsetY\";",
+        "        private const string AppTimeProperty = \"_AppTime\";",
+        ""
+      ]
+    ],
+    [
+      113,
+      1,
+      [
+        "                // The audited `StageLightAdd1_UVAlphaMask*` stage shaders scroll through their own",
+        "                // `_UVScroll*` / `_AppTime` uniforms, while this driver's configurable names",
+        "                // (`_ScrollOffset*` / `_ScrollSpeed*` / `_ElapsedTime`) exist on no material of the",
+        "                // stage. Deliver the same animated amount through the properties the shader",
+        "                // actually declares, keeping the `_MainTex` offset below for materials whose shader",
+        "                // scrolls through the texture's ST values instead.",
+        "                if (mat.HasProperty(UvScrollOffsetXProperty))",
+        "                    mat.SetFloat(UvScrollOffsetXProperty, _scrollOffsetX);",
+        "",
+        "                if (mat.HasProperty(UvScrollOffsetYProperty))",
+        "                    mat.SetFloat(UvScrollOffsetYProperty, _scrollOffsetY);",
+        "",
+        "                if (mat.HasProperty(UvScrollXProperty))",
+        "                    mat.SetFloat(UvScrollXProperty, _scrollSpeedX);",
+        "",
+        "                if (mat.HasProperty(UvScrollYProperty))",
+        "                    mat.SetFloat(UvScrollYProperty, _scrollSpeedY);",
+        "",
+        "                if (mat.HasProperty(AppTimeProperty))",
+        "                    mat.SetFloat(AppTimeProperty, _elapsedTime);",
+        "",
+        "                if (mat.HasProperty(_mainTexProperty ?? DefaultMainTexProperty))"
+      ]
+    ],
+    [
+      115,
+      1,
+      [
+        "                    mat.SetTextureOffset(_mainTexProperty ?? DefaultMainTexProperty,",
+        "                        new Vector2(offsetX, offsetY));"
+      ]
+    ],
+    [
+      118,
+      2,
+      [
+        "                if (_isEnabledTexture && _texture != null &&",
+        "                    mat.HasProperty(_mainTexProperty ?? DefaultMainTexProperty))",
+        "                    mat.SetTexture(_mainTexProperty ?? DefaultMainTexProperty, _texture);"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scenes/Version2.unity",
+  "base_sha256_lf": "039bbfd77c33fc63c657232ff667be1a4ecf88785c3b5a89b6602d8c2e6f2e7c",
+  "target_sha256_lf": "435e7e91aefa57dc7bf3fb2939e4c3f8db47aecab93d531a8e70987aef2d96a9",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      19644,
+      1,
+      [
+        "          m_StringArgument: https://github.com/katboi01/UmaViewer"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/LaserController.cs",
+  "base_sha256_lf": "a4579f0395052bef8ad2f7e264d4a7bb3061ab8d5bbde306310f4f732f657db8",
+  "target_sha256_lf": "5b691850aba2606e93a297576597124d1b64ab8ca55a101d015d71ead9158e00",
+  "target_bom": true,
+  "target_eol": "\n",
+  "ops": [
+    [
+      606,
+      0,
+      [
+        "            }",
+        "        }",
+        "",
+        "        // UmaYu IPC bridge: switches the laser's visual output off/on. While off, the ray",
+        "        // renderers stay dark because UpdateRenderEnabled (their only re-enable path, from",
+        "        // AlterUpdate) is gated by StageController.UmaYuLasersEnabled; the root light",
+        "        // renderers are forced off here since UpdateInfo re-enables them directly.",
+        "        public void SetUmaYuEnabled(bool enabled)",
+        "        {",
+        "            if (_rayControllerArray == null)",
+        "                return;",
+        "",
+        "            for (int i = 0; i < _rayControllerArray.Length; i++)",
+        "            {",
+        "                RayController ray = _rayControllerArray[i];",
+        "",
+        "                if (ray == null)",
+        "                    continue;",
+        "",
+        "                ray.Enable = enabled;",
+        "",
+        "                if (!enabled)",
+        "                    ray.UpdateRenderEnabled();",
+        "            }",
+        "",
+        "            if (!enabled && _lightRendererArray != null)",
+        "            {",
+        "                for (int i = 0; i < _lightRendererArray.Length; i++)",
+        "                {",
+        "                    Renderer renderer = _lightRendererArray[i];",
+        "",
+        "                    if (renderer != null)",
+        "                        renderer.enabled = false;",
+        "                }"
+      ]
+    ]
+  ]
+}

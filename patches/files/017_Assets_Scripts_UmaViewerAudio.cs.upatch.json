@@ -1,0 +1,128 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/UmaViewerAudio.cs",
+  "base_sha256_lf": "0cb3300c9f2bc8c3d8b266315bba6832c24c05171b46c0ce3556b9decd93e5ea",
+  "target_sha256_lf": "cb9e03bec15ed6d22ae597ac6e46dca609cc117e7c4ac4b6d214ec338dc5a329",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      31,
+      0,
+      [
+        "            if (index <= 0)",
+        "            {",
+        "                activeSource = null;",
+        "            }"
+      ]
+    ],
+    [
+      48,
+      1,
+      []
+    ],
+    [
+      50,
+      1,
+      [
+        "            if (activeSource != null)",
+        "            {",
+        "                activeSource.volume = volume;",
+        "            }"
+      ]
+    ],
+    [
+      55,
+      1,
+      []
+    ],
+    [
+      57,
+      1,
+      [
+        "            if (activeSource != null)",
+        "            {",
+        "                activeSource.panStereo = pan;",
+        "            }"
+      ]
+    ],
+    [
+      101,
+      1,
+      [
+        "        if (sourceList == null || sourceList.sourceList == null) return;",
+        "        foreach (var source in sourceList.sourceList)"
+      ]
+    ],
+    [
+      103,
+      1,
+      [
+        "            if (source != null)",
+        "            {",
+        "                source.Play();",
+        "            }",
+        "        }",
+        "    }",
+        "",
+        "    public static void EnsurePlaying(CuteAudioSource sourceList)",
+        "    {",
+        "        if (sourceList == null || sourceList.sourceList == null) return;",
+        "        foreach (var source in sourceList.sourceList)",
+        "        {",
+        "            if (source != null && !source.isPlaying)",
+        "            {",
+        "                source.Play();",
+        "            }"
+      ]
+    ],
+    [
+      109,
+      0,
+      [
+        "        if (sourceList == null || sourceList.sourceList == null) return;"
+      ]
+    ],
+    [
+      111,
+      1,
+      [
+        "            if (source != null)",
+        "            {",
+        "                source.Stop();",
+        "            }"
+      ]
+    ],
+    [
+      117,
+      0,
+      [
+        "        if (sourceList == null || sourceList.sourceList == null) return;"
+      ]
+    ],
+    [
+      119,
+      1,
+      [
+        "            if (source != null && source.clip != null)",
+        "            {",
+        "                source.time = Mathf.Clamp(time, 0f, Mathf.Max(0f, source.clip.length - 0.01f));",
+        "            }"
+      ]
+    ],
+    [
+      149,
+      1,
+      [
+        "        if (LastAudioPartIndex == targetIndex && !forceUpdate) return;"
+      ]
+    ],
+    [
+      194,
+      1,
+      [
+        "                    activeVocal[2].SetVolume(0.56f);"
+      ]
+    ]
+  ]
+}

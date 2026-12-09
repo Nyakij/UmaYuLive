@@ -1,0 +1,24 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Cyspring/CySpringNative.cs",
+  "base_sha256_lf": "da8f6e24f82cf050e8471843a3cb9a057e07458e58d732571842c2b1ba53504f",
+  "target_sha256_lf": "5bb58896ccc1ad5b810ea89385f3da90b204e375a43db0e7b7fe1ae374bcf28b",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      32,
+      1,
+      [
+        "                return Application.targetFrameRate == 30 ? 30 : (Application.targetFrameRate == 120 ? 120 : 60);"
+      ]
+    ],
+    [
+      38,
+      1,
+      [
+        "            get { return TargetFrameRate >= 60; }"
+      ]
+    ]
+  ]
+}

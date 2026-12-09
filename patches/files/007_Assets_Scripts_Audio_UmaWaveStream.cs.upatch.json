@@ -1,0 +1,47 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/Audio/UmaWaveStream.cs",
+  "base_sha256_lf": "59021952ec6f31f3f1b33ce2427f94e374b7e1fcab49bbfe18967686b6b2a7b3",
+  "target_sha256_lf": "192c34c13116564cab4fee2c88cbb4f27e8b10ba7836b80837a38b99a12c385b",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      19,
+      0,
+      [
+        "        private readonly MemoryStream memoryStream;"
+      ]
+    ],
+    [
+      22,
+      2,
+      [
+        "            Wave wave = awbReader.Waves.Find((w) => w.WaveId == waveId);",
+        "            using (Stream awbSubfile = awbReader.GetWaveSubfileStream(wave))",
+        "            {",
+        "                memoryStream = new MemoryStream((int)awbSubfile.Length);",
+        "                awbSubfile.CopyTo(memoryStream);",
+        "                memoryStream.Position = 0;",
+        "            }",
+        "            hcaWaveStream = new HcaWaveStream(memoryStream, MixKey(umaMusumeKey, awbReader.Subkey));"
+      ]
+    ],
+    [
+      50,
+      0,
+      [
+        "        protected override void Dispose(bool disposing)",
+        "        {",
+        "            if (disposing)",
+        "            {",
+        "                hcaWaveStream?.Dispose();",
+        "                memoryStream?.Dispose();",
+        "            }",
+        "            base.Dispose(disposing);",
+        "        }",
+        ""
+      ]
+    ]
+  ]
+}

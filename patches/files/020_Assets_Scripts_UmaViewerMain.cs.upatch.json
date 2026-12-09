@@ -1,0 +1,181 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/UmaViewerMain.cs",
+  "base_sha256_lf": "65c066d7bd748f4710ebfbb37ea4da3675e7252ae3bf734ba9bb792197b4bfaf",
+  "target_sha256_lf": "c537c215a0779e205405804ec5568d4b8fee217b4abf4b725d68cf762a2691b9",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      36,
+      0,
+      [
+        "        UmaYuLiveBootstrap.ApplyCommandLineOverrides();"
+      ]
+    ],
+    [
+      63,
+      0,
+      [
+        "        // In IPC mode, UmaYuLiveBootstrap owns the window mode so Escape must not silently",
+        "        // desync Screen.fullScreenMode from the bridge's configured mode.",
+        "        if (UmaYuLiveBootstrap.IpcEnabled)",
+        "            return false;",
+        ""
+      ]
+    ],
+    [
+      76,
+      1,
+      [
+        "        int loadingStepsTotal = UmaYuLiveBootstrap.IpcEnabled ? 4 : 10;"
+      ]
+    ],
+    [
+      85,
+      0,
+      [
+        "        // Dismiss splash to transition into the 4-column boot screen",
+        "        UmaYuSplash.Dismiss();"
+      ]
+    ],
+    [
+      86,
+      0,
+      [
+        "        if (!UmaYuLiveBootstrap.IpcEnabled)",
+        "        {",
+        "            // Online English names take priority. LocalizeEn remains the offline fallback.",
+        "            loadingUI.LoadingProgressChange(",
+        "                loadingStep++,",
+        "                loadingStepsTotal,",
+        "                Config.Instance.Language == Language.En ? \"Downloading Translations\" : \"Loading Translations\");",
+        "            if (Config.Instance.Language == Language.En)",
+        "            {",
+        "                string cachePath = Path.Combine(",
+        "                    Application.persistentDataPath,",
+        "                    EnglishNamesCacheFileName);",
+        "                TryLoadEnglishNamesCache(cachePath);"
+      ]
+    ],
+    [
+      87,
+      11,
+      [
+        "                yield return UmaViewerDownload.DownloadText(LocalizeEn.TranslationUrl, json =>",
+        "                {",
+        "                    if (string.IsNullOrEmpty(json)) return;"
+      ]
+    ],
+    [
+      99,
+      3,
+      [
+        "                    try",
+        "                    {",
+        "                        if (!TryParseEnglishNames(json, out Dictionary<int, string> charaNames, out Dictionary<int, string> mobNames))",
+        "                        {",
+        "                            Debug.LogWarning(\"Online English translations did not contain the required name tables. Using LocalizeEn fallback.\");",
+        "                            return;",
+        "                        }"
+      ]
+    ],
+    [
+      103,
+      3,
+      [
+        "                        ApplyEnglishNames(charaNames, mobNames);",
+        "                        TrySaveEnglishNamesCache(cachePath, charaNames, mobNames);",
+        "                        Debug.Log($\"Loaded online English names: {charaNames.Count} characters, {mobNames.Count} mobs.\");",
+        "                    }",
+        "                    catch (Exception ex)"
+      ]
+    ],
+    [
+      107,
+      2,
+      [
+        "                        Debug.LogWarning($\"Could not parse online English translations. Using LocalizeEn fallback: {ex.Message}\");"
+      ]
+    ],
+    [
+      110,
+      10,
+      [
+        "                });",
+        "            }"
+      ]
+    ],
+    [
+      122,
+      1,
+      [
+        "        if (Config.Instance.WorkMode == WorkMode.Standalone && !UmaYuLiveBootstrap.IpcEnabled)"
+      ]
+    ],
+    [
+      143,
+      1,
+      [
+        "                    Icon = UmaYuLiveBootstrap.IpcEnabled ? null : UmaViewerBuilder.Instance.LoadCharaIcon(id.ToString()),"
+      ]
+    ],
+    [
+      164,
+      1,
+      [
+        "                Icon = UmaYuLiveBootstrap.IpcEnabled ? null : UmaViewerBuilder.Instance.LoadMobCharaIcon(id.ToString()),"
+      ]
+    ],
+    [
+      177,
+      1,
+      [
+        "            costume.Icon = UmaYuLiveBootstrap.IpcEnabled ? null : Builder.LoadSprite(item);"
+      ]
+    ],
+    [
+      222,
+      1,
+      [
+        "                                Icon = UmaYuLiveBootstrap.IpcEnabled ? null : UmaViewerBuilder.Instance.LoadLiveIcon(musicId)"
+      ]
+    ],
+    [
+      230,
+      15,
+      [
+        "        if (!UmaYuLiveBootstrap.IpcEnabled)",
+        "        {",
+        "            loadingUI.LoadingProgressChange(loadingStep++, loadingStepsTotal, \"Loading UI\");",
+        "            yield return null;",
+        "            UI.LoadModelPanels();",
+        "            loadingUI.LoadingProgressChange(loadingStep++, loadingStepsTotal, \"Loading UI\");",
+        "            yield return null;",
+        "            UI.LoadMiniModelPanels();",
+        "            loadingUI.LoadingProgressChange(loadingStep++, loadingStepsTotal, \"Loading UI\");",
+        "            yield return null;",
+        "            UI.LoadPropPanel();",
+        "            loadingUI.LoadingProgressChange(loadingStep++, loadingStepsTotal, \"Loading UI\");",
+        "            yield return null;",
+        "            UI.LoadMapPanel();",
+        "            loadingUI.LoadingProgressChange(loadingStep++, loadingStepsTotal, \"Loading UI\");",
+        "            yield return null;",
+        "            UI.LoadLivePanels();",
+        "            UmaYuLiveUi.RefreshViewerUI();",
+        "        }"
+      ]
+    ],
+    [
+      252,
+      0,
+      [
+        "",
+        "        if (!UmaYuLiveBootstrap.IpcEnabled || UmaYuLiveBootstrap.BootMusicId == 0)",
+        "        {",
+        "            UmaYuSplash.Dismiss();",
+        "        }"
+      ]
+    ]
+  ]
+}

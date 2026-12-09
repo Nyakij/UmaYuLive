@@ -1,0 +1,90 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/LiveToolBox/LiveViewerUI.cs",
+  "base_sha256_lf": "e36ef16481aa5d6a45b0c81c7ed9a15e84cc448a723866117f309bdf5ca15aa2",
+  "target_sha256_lf": "43f3c6f7e651b3add7cb25aa0e4874165c9825ddd17fbe8ac16afed85a8e9232",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      37,
+      1,
+      []
+    ],
+    [
+      39,
+      1,
+      [
+        "",
+        "        if (UmaYuLiveBootstrap.IpcEnabled)",
+        "        {",
+        "            UmaYuLiveBootstrap.HideOverlayChrome(this);",
+        "        }",
+        "        else",
+        "        {",
+        "            Invoke(nameof(HideSlider), 1.5f);",
+        "            UmaYuLiveSkin.Apply(this);",
+        "        }"
+      ]
+    ],
+    [
+      57,
+      1,
+      [
+        "        if (BottonUITransform != null && BottonUITransform.gameObject.activeSelf)",
+        "        {",
+        "            BottonUITransform.anchoredPosition = Vector2.Lerp(BottonUITransform.anchoredPosition, new Vector2(0, targetHeight), Time.fixedDeltaTime * 5);",
+        "        }"
+      ]
+    ],
+    [
+      67,
+      1,
+      [
+        "        switch (fps)",
+        "        {",
+        "            case 1:",
+        "                Config.Instance.TargetFrameRate = 30;",
+        "                break;",
+        "            case 2:",
+        "                Config.Instance.TargetFrameRate = 120;",
+        "                break;",
+        "            default:",
+        "                Config.Instance.TargetFrameRate = 60;",
+        "                break;",
+        "        }"
+      ]
+    ],
+    [
+      77,
+      2,
+      [
+        "        FrameRateDropDown.AddOptions(new List<string> { \"60\", \"30\", \"120\" });",
+        "        int currentFps = Config.Instance.GetTargetFrameRate();",
+        "        int val = 0;",
+        "        if (currentFps == 30) val = 1;",
+        "        else if (currentFps == 120) val = 2;",
+        "        FrameRateDropDown.SetValueWithoutNotify(val);"
+      ]
+    ],
+    [
+      84,
+      2,
+      [
+        "        if (LyricsText == null) return;",
+        "        if (!UmaYuLiveBootstrap.LyricsEnabled)",
+        "        {",
+        "            if (LyricsText.gameObject.activeSelf) LyricsText.gameObject.SetActive(false);",
+        "            return;",
+        "        }",
+        "        if (!LyricsText.gameObject.activeSelf) LyricsText.gameObject.SetActive(true);",
+        "        // The subtitle controller owns game-vs-custom selection and the custom font styling; it",
+        "        // falls back to the game lyrics whenever no custom track is active for this song.",
+        "        var subtitle = UmaYuSubtitleController.Ensure(this);",
+        "        LyricsText.text = subtitle != null",
+        "            ? subtitle.EvaluateText(time, CurrentLyrics)",
+        "            : UmaUtility.GetCurrentLyrics(time, CurrentLyrics);"
+      ]
+    ]
+  ]
+}

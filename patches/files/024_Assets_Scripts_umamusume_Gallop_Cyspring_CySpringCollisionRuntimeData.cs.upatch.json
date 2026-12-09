@@ -1,0 +1,60 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Cyspring/CySpringCollisionRuntimeData.cs",
+  "base_sha256_lf": "fefa5f2ce93e756688a6d0886737378fd84594977d30812c69ca9cfeb55b929c",
+  "target_sha256_lf": "f8c62e17a0acb3f2a88fb16dfb5a38ca8e89fa30d3b4577ec15705c277b0ad47",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      35,
+      0,
+      [
+        "        /// <summary>",
+        "        /// Per-collider runtime switch. <c>CySpringPlugin.dll</c> skips every collision slot whose",
+        "        /// native <c>IsEnable</c> flag is 0, so this property is the single source of truth for both",
+        "        /// chara and env slots instead of the native flag being written by hand at each call site.",
+        "        /// </summary>",
+        "        public bool IsEnable { get; set; } = true;",
+        ""
+      ]
+    ],
+    [
+      40,
+      0,
+      [
+        "",
+        "        /// <summary>Radius as authored in the asset, before any scale is applied.</summary>",
+        "        public float AuthoredRadius => _defaultRadius;",
+        "",
+        "        /// <summary>Offset as authored in the asset, before any scale is applied.</summary>",
+        "        public Vector3 AuthoredOffset => _defaultOffset;"
+      ]
+    ],
+    [
+      120,
+      0,
+      [
+        "",
+        "            // Chara slots default to chara collision; UpdateNativeCollisionForEnv clears the flag for",
+        "            // env slots after this call. Slots without a usable shape stay disabled so the plugin",
+        "            // never solves against an empty collider.",
+        "            nativeCollision.IsCharaCollisionBool = true;",
+        "            nativeCollision.IsEnableBool =",
+        "                IsEnable",
+        "                && CollisionType != CySpringCollisionData.CollisionType.None",
+        "                && _radius > 0.0f;"
+      ]
+    ],
+    [
+      280,
+      0,
+      [
+        "",
+        "            // Env collisions live in the same native array but must never be treated as part of the",
+        "            // character volume by the plugin.",
+        "            nativeCollision.IsCharaCollisionBool = false;"
+      ]
+    ]
+  ]
+}

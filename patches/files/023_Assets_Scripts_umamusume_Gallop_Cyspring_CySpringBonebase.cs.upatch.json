@@ -1,0 +1,86 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Cyspring/CySpringBonebase.cs",
+  "base_sha256_lf": "abe345d194d07f0cf890ec4399ae5eb54bd4955d88880bf0e22f52fcd4d5cec0",
+  "target_sha256_lf": "5c0f9269316f44dcc76845b0d51f42f36ef17f0372e295afdfa7c3210ece5105",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      404,
+      2,
+      [
+        "            // A repeated authored name must not consume a second native slot: a duplicate would push a",
+        "            // real collider out of the 16 slots the plugin iterates.",
+        "            if (_collisionIndexList.Contains(i))",
+        "                return;",
+        ""
+      ]
+    ],
+    [
+      411,
+      2,
+      [
+        "            // ActiveCollision is the loop bound inside CySpringPlugin.dll, which only exposes",
+        "            // CIndex0..CIndex15. Never let it pass the last native slot.",
+        "            if (slot < 0 || slot >= DEFAULT_COLLISION_NUM)",
+        "                return;"
+      ]
+    ],
+    [
+      414,
+      0,
+      [
+        "            SetNativeCollisionIndex(ref native, slot, (short)i);"
+      ]
+    ],
+    [
+      416,
+      0,
+      [
+        "        }",
+        "",
+        "        /// <summary>",
+        "        /// Number of native collision slots the plugin iterates for this bone. Diagnostics use it to",
+        "        /// prove every chain stays within the 16 slots exposed by <c>CySpringPlugin.dll</c>.",
+        "        /// </summary>",
+        "        public int ActiveCollisionCount",
+        "        {",
+        "            get",
+        "            {",
+        "                if (_rootBone == null || _rootBone.NativeArray == null || (uint)Index >= (uint)_rootBone.NativeArray.Length)",
+        "                    return 0;",
+        "",
+        "                return _rootBone.NativeArray[Index].ActiveCollision;",
+        "            }"
+      ]
+    ],
+    [
+      645,
+      1,
+      [
+        "            float calcRadius = (_dataChildElement.CollisionRadius / legacyScale) * scaleY;",
+        "            native.CollisionRadius = calcRadius;"
+      ]
+    ],
+    [
+      677,
+      1,
+      [
+        "        /// <summary>",
+        "        /// Re-scales this bone against <paramref name=\"bodyScale\"/> (posed skeleton) and re-derives its",
+        "        /// collision radius from the authored radius and <paramref name=\"legacyScale\"/> (authoring scale).",
+        "        /// </summary>",
+        "        public virtual void ResetScale(float bodyScale, bool isUpdateScale, float legacyScale)"
+      ]
+    ],
+    [
+      689,
+      1,
+      [
+        "            float calcRadius = (_dataChildElement.CollisionRadius / legacyScale) * _transform.lossyScale.y;",
+        "            native.CollisionRadius = calcRadius;"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Cyspring/CyspringRootbone.cs",
+  "base_sha256_lf": "f4ab992d4fdcb92281abeeeacd1ee0440442a60679fa31729e380901b283b35a",
+  "target_sha256_lf": "f04e8250271057fc78c4c73e28c07989d26fe88efb50ecd2fa977b147182ba47",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      334,
+      1,
+      [
+        "        public override void ResetScale(float bodyScale, bool isUpdateScale, float legacyScale)"
+      ]
+    ],
+    [
+      336,
+      1,
+      [
+        "            base.ResetScale(bodyScale, isUpdateScale, legacyScale);"
+      ]
+    ],
+    [
+      342,
+      1,
+      [
+        "                _childBoneList[i]?.ResetScale(bodyScale, isUpdateScale, legacyScale);"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineKeyDataListTemplate.cs",
+  "base_sha256_lf": "080cb79f6133bbec927331da84187a5dcb3e071995f90890d991b5c34b806dbe",
+  "target_sha256_lf": "29f2278fd74185ffc01024e92314c303ade54b9a1e58091ee78114d72d762604",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      128,
+      1,
+      [
+        "            if (thisTimeKeyIndex.key == null || currentTime < thisTimeKeyIndex.key.FrameSecond)"
+      ]
+    ],
+    [
+      130,
+      1,
+      [
+        "                return FindCurrentKey(currentTime);",
+        "            }",
+        "",
+        "            if (thisTimeKeyIndex.nextKey != null && currentTime >= thisTimeKeyIndex.nextKey.FrameSecond)",
+        "            {",
+        "                if (thisTimeKeyIndex.index + 2 < thisList.Count && currentTime >= thisList[thisTimeKeyIndex.index + 2].FrameSecond)"
+      ]
+    ],
+    [
+      132,
+      4,
+      [
+        "                    return FindCurrentKey(currentTime);"
+      ]
+    ],
+    [
+      137,
+      0,
+      [
+        "",
+        "                thisTimeKeyIndex.index++;",
+        "                thisTimeKeyIndex.key = thisList[thisTimeKeyIndex.index];",
+        "                thisTimeKeyIndex.nextKey = thisTimeKeyIndex.index + 1 != thisList.Count ? thisList[thisTimeKeyIndex.index + 1] : null;",
+        "                thisTimeKeyIndex.prevKey = thisTimeKeyIndex.index - 1 >= 0 ? thisList[thisTimeKeyIndex.index - 1] : null;"
+      ]
+    ]
+  ]
+}

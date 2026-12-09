@@ -1,0 +1,514 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Cyspring/SkirtController.cs",
+  "base_sha256_lf": "92e58adcd50fb7096f523e167bcf0b97b81271dd604fd6aa68c86db076d01c78",
+  "target_sha256_lf": "8a532ed7651a41cd329110e39a13ba53a0b6280452e38529ba7d0af7bf5e89e4",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      44,
+      0,
+      [
+        "        // Collision values the current skirt asset asks for at the current model scale. The CUTT",
+        "        // `cySpringExpression*` keys are offsets from these, never absolute values.",
+        "        private float _authoredKneeColliderRadius;",
+        "        private float _authoredAnkleColliderRadius;",
+        "        private float _authoredInfluenceAngle;",
+        "        private float _authoredInfluenceMaxAngle;",
+        ""
+      ]
+    ],
+    [
+      50,
+      0,
+      [
+        "",
+        "        /// <summary>",
+        "        /// Skirt joint/panel poses of the previous and the current frame. <c>CySpringController</c>",
+        "        /// captures one pair per <c>BeginSimulation()</c> so a multi-substep frame sweeps the knee and",
+        "        /// ankle planes with the same <c>alpha</c> that sweeps the root parents, instead of reading the",
+        "        /// final pose of a frame whose cloth is still integrating an earlier substep (30 FPS, hitches).",
+        "        /// </summary>",
+        "        private SkirtPoseFrame _posePrevious;",
+        "        private SkirtPoseFrame _poseCurrent;",
+        "        private bool _hasPoseHistory;",
+        "",
+        "        /// <summary>Skirt pose of one frame: the joint transforms plus every panel's root pose.</summary>",
+        "        private sealed class SkirtPoseFrame",
+        "        {",
+        "            public Vector3 CenterPos;",
+        "            public Vector3 KneeLPos;",
+        "            public Vector3 KneeRPos;",
+        "            public Vector3 AnkleLPos;",
+        "            public Vector3 AnkleRPos;",
+        "            public Vector3[] SkirtRootPositions = new Vector3[0];",
+        "            public Quaternion[] InitWorldRotations = new Quaternion[0];",
+        "",
+        "            public void EnsureCapacity(int count)",
+        "            {",
+        "                if (SkirtRootPositions.Length == count)",
+        "                    return;",
+        "",
+        "                SkirtRootPositions = new Vector3[count];",
+        "                InitWorldRotations = new Quaternion[count];",
+        "            }",
+        "        }"
+      ]
+    ],
+    [
+      158,
+      1,
+      [
+        "            // An authored asset is the only legitimate source for the ankle bones: roughly 80% of the",
+        "            // 1,554 skirt assets leave _ankleLBoneName/_ankleRBoneName empty because the dress has no",
+        "            // ankle collider, and inventing one from the skeleton makes the plugin lift the panels",
+        "            // (+40.6 degrees measured) on high kicks. Only the center/knee bones may fall back.",
+        "            ResolveBasicBones(data == null);"
+      ]
+    ],
+    [
+      164,
+      0,
+      [
+        "            CaptureAuthoredCollision();"
+      ]
+    ],
+    [
+      378,
+      0,
+      [
+        "            CaptureAuthoredCollision();",
+        ""
+      ]
+    ],
+    [
+      384,
+      1,
+      [
+        "        /// <summary>",
+        "        /// Records the collision values the current skirt asset (and its per-character override) asks",
+        "        /// for at the model scale applied right now, so the timeline expression offsets stay correct at",
+        "        /// every <c>BodyScale</c>.",
+        "        /// </summary>",
+        "        private void CaptureAuthoredCollision()",
+        "        {",
+        "            _authoredKneeColliderRadius = _kneeColliderRadius;",
+        "            _authoredAnkleColliderRadius = _ankleColliderRadius;",
+        "            _authoredInfluenceAngle = _influenceAngle;",
+        "            _authoredInfluenceMaxAngle = _influenceMaxAngle;",
+        "        }",
+        "",
+        "        /// <summary>",
+        "        /// Applies the CUTT <c>cySpringExpression*</c> collision offsets of one formation slot. The",
+        "        /// authored <c>SkirtParamDataAsset</c> values remain the baseline because the shipped keys are",
+        "        /// offsets, not absolutes (Song <c>#1006</c> authors <c>-0.02</c> m of knee radius and",
+        "        /// <c>-4</c> degrees of influence against a 0.06 m / 30 degree asset). Collision radii are",
+        "        /// clamped at zero and the ankle flags follow the resulting radius, so an offset can never",
+        "        /// re-enable the zero-radius ankle lift. <c>(0, 0, 0, 0)</c> restores the asset.",
+        "        /// </summary>",
+        "        public void SetTimelineExpressionOverride(",
+        "            float kneeCollisionRadiusOffset,",
+        "            float ankleCollisionRadiusOffset,",
+        "            float influenceAngleOffset,",
+        "            float influenceMaxAngleOffset)",
+        "        {",
+        "            if (!_isInitialized)",
+        "                return;",
+        "",
+        "            _kneeColliderRadius = Mathf.Max(0.0f, _authoredKneeColliderRadius + kneeCollisionRadiusOffset);",
+        "            _ankleColliderRadius = Mathf.Max(0.0f, _authoredAnkleColliderRadius + ankleCollisionRadiusOffset);",
+        "            _influenceAngle = _authoredInfluenceAngle + influenceAngleOffset;",
+        "            _influenceMaxAngle = _authoredInfluenceMaxAngle + influenceMaxAngleOffset;",
+        "",
+        "            RefreshAnkleCheckFlags();",
+        "        }",
+        "",
+        "        /// <summary>",
+        "        /// Refreshes the skirt collision arguments for a CySpring solve step. Called from",
+        "        /// <c>CySpringController.GatherSpringStep()</c> right before the native cloth solve, so the",
+        "        /// arguments must use the solver's frame (see <see cref=\"_UpdateSkirtArg(bool, float)\"/>).",
+        "        /// </summary>",
+        "        /// <param name=\"alpha\">",
+        "        /// Substeps completed in the current frame (<c>1 / _substepCount</c> … <c>1</c>). The joint and",
+        "        /// panel poses are swept from the previous frame's captured pose to this frame's pose by the same",
+        "        /// fraction, keeping the knee guard in lockstep with <c>NativeRootParentWork</c>.",
+        "        /// </param>",
+        "        public void UpdateSkirtArgForCySpring(float alpha = 1.0f)"
+      ]
+    ],
+    [
+      392,
+      1,
+      [
+        "            _UpdateSkirtArg(true, alpha);"
+      ]
+    ],
+    [
+      395,
+      1,
+      [
+        "        /// <summary>",
+        "        /// Captures this frame's skirt pose once per <c>CySpringController.BeginSimulation()</c>. The",
+        "        /// caller runs it next to <c>CaptureParentWorkFrame()</c>, i.e. after the animation has posed the",
+        "        /// skeleton and before the substep loop starts sweeping the parents.",
+        "        /// </summary>",
+        "        public void CaptureSkirtPoseFrame()"
+      ]
+    ],
+    [
+      397,
+      1,
+      [
+        "            if (!_isInitialized)",
+        "                return;",
+        "",
+        "            if (_poseCurrent == null)",
+        "                _poseCurrent = new SkirtPoseFrame();",
+        "",
+        "            if (_posePrevious == null)",
+        "                _posePrevious = new SkirtPoseFrame();",
+        "",
+        "            int count = _skirtDataArray != null ? _skirtDataArray.Length : 0;",
+        "            _poseCurrent.EnsureCapacity(count);",
+        "            _posePrevious.EnsureCapacity(count);",
+        "",
+        "            GatherSkirtPose(_poseCurrent);",
+        "",
+        "            if (!_hasPoseHistory)",
+        "                CopySkirtPose(_poseCurrent, _posePrevious);",
+        "        }",
+        "",
+        "        /// <summary>Keeps this frame's skirt pose as the substep start pose of the next frame.</summary>",
+        "        public void StoreSkirtPoseFrame()",
+        "        {",
+        "            if (_posePrevious == null || _poseCurrent == null)",
+        "                return;",
+        "",
+        "            CopySkirtPose(_poseCurrent, _posePrevious);",
+        "            _hasPoseHistory = true;",
+        "        }",
+        "",
+        "        /// <summary>Drops the substep pose history so the frame after a reset starts from the live pose.</summary>",
+        "        public void ClearSkirtPoseHistory()",
+        "        {",
+        "            _hasPoseHistory = false;",
+        "        }",
+        "",
+        "        private void GatherSkirtPose(SkirtPoseFrame frame)",
+        "        {",
+        "            if (frame == null)",
+        "                return;",
+        "",
+        "            frame.CenterPos = _center != null ? _center.position : Vector3.zero;",
+        "            frame.KneeLPos = _kneeL != null ? _kneeL.position : Vector3.zero;",
+        "            frame.KneeRPos = _kneeR != null ? _kneeR.position : Vector3.zero;",
+        "            frame.AnkleLPos = _ankleL != null ? _ankleL.position : Vector3.zero;",
+        "            frame.AnkleRPos = _ankleR != null ? _ankleR.position : Vector3.zero;",
+        "",
+        "            if (_skirtDataArray == null)",
+        "                return;",
+        "",
+        "            Quaternion fallbackParentRotation = _GetParentRotation();",
+        "",
+        "            for (int i = 0; i < _skirtDataArray.Length; i++)",
+        "            {",
+        "                SkirtData skirtData = _skirtDataArray[i];",
+        "",
+        "                if (skirtData == null || skirtData.SkirtRoot == null)",
+        "                {",
+        "                    frame.SkirtRootPositions[i] = Vector3.zero;",
+        "                    frame.InitWorldRotations[i] = Quaternion.identity;",
+        "                    continue;",
+        "                }",
+        "",
+        "                frame.SkirtRootPositions[i] = skirtData.SkirtRoot.position;",
+        "                frame.InitWorldRotations[i] =",
+        "                    GetParentRotation(skirtData, fallbackParentRotation) * skirtData.RootInitRotation;",
+        "            }",
+        "        }",
+        "",
+        "        private static void CopySkirtPose(SkirtPoseFrame source, SkirtPoseFrame destination)",
+        "        {",
+        "            if (source == null || destination == null)",
+        "                return;",
+        "",
+        "            destination.CenterPos = source.CenterPos;",
+        "            destination.KneeLPos = source.KneeLPos;",
+        "            destination.KneeRPos = source.KneeRPos;",
+        "            destination.AnkleLPos = source.AnkleLPos;",
+        "            destination.AnkleRPos = source.AnkleRPos;",
+        "",
+        "            int count = source.SkirtRootPositions.Length;",
+        "            destination.EnsureCapacity(count);",
+        "",
+        "            if (count > 0)",
+        "            {",
+        "                Array.Copy(source.SkirtRootPositions, destination.SkirtRootPositions, count);",
+        "                Array.Copy(source.InitWorldRotations, destination.InitWorldRotations, count);",
+        "            }",
+        "        }",
+        "",
+        "        /// <summary>",
+        "        /// World rotation of the bone a panel hangs from. Every panel resolves its own parent, so",
+        "        /// multi-tier skirts (outer panels on <c>Hip</c>, inner panels on <c>Waist</c>) get their real",
+        "        /// outward normal instead of sharing the first panel's parent rotation.",
+        "        /// </summary>",
+        "        private static Quaternion GetParentRotation(SkirtData skirtData, Quaternion fallback)",
+        "        {",
+        "            if (skirtData != null && skirtData.SkirtRootParent != null)",
+        "                return skirtData.SkirtRootParent.rotation;",
+        "",
+        "            return fallback;",
+        "        }",
+        "",
+        "        /// <summary>",
+        "        /// Writes the skirt collision arguments and the per-panel initial poses for the current frame.",
+        "        /// <paramref name=\"isCySpringSolverSpace\"/> selects the frame expected by the native call that",
+        "        /// consumes this struct:",
+        "        /// <para>",
+        "        /// <c>false</c> — standalone <see cref=\"UpdateSkirt\"/> path feeding <c>NativeSkirtUpdate</c>.",
+        "        /// The solver runs in the character's own frame, so <see cref=\"NativeSkirtArg.RootPos\"/> carries",
+        "        /// <c>CachedTransform.position</c> and the plugin re-anchors its knee-guard plane from it.",
+        "        /// </para>",
+        "        /// <para>",
+        "        /// <c>true</c> — CySpring path feeding <c>NativeClothSkirtUpdate</c>. Inside",
+        "        /// <c>CySpringController.GatherSpringStep()</c> the cloth buffers",
+        "        /// (<c>NativeClothWorking.SelfPosition/TargetPosition</c>), <c>NativeSkirtWorking.SkirtRootPos</c>",
+        "        /// and every <see cref=\"NativeSkirtArg\"/> position are gathered in the exact same frame — world",
+        "        /// space when <c>IsAffectOwnerPotision</c> is enabled, origin-parked space otherwise. The plugin",
+        "        /// unconditionally computes <c>SkirtNormalPos = work.SkirtRootPos - arg.RootPos</c>, so a non-zero",
+        "        /// <c>RootPos</c> would subtract the character's stage position from the knee-guard plane only,",
+        "        /// pushing that plane meters away and flipping the panels outward/upward (inverted umbrella).",
+        "        /// <c>RootPos</c> therefore stays at <see cref=\"Vector3.zero\"/> on this path, which makes the",
+        "        /// result identical for any world position, yaw or height.",
+        "        /// </para>",
+        "        /// </summary>",
+        "        /// <param name=\"alpha\">",
+        "        /// Fraction of the current frame that has been integrated. Below <c>1</c> on the CySpring path the",
+        "        /// joint and panel poses are interpolated from the captured previous pose, so the knee guard moves",
+        "        /// with the root parents instead of jumping to the frame's final pose on its first substep.",
+        "        /// </param>",
+        "        private void _UpdateSkirtArg(bool isCySpringSolverSpace = false, float alpha = 1.0f)",
+        "        {",
+        "            NativeArg.RootPos = isCySpringSolverSpace ? Vector3.zero : CachedTransform.position;",
+        "",
+        "            bool usePoseInterpolation =",
+        "                isCySpringSolverSpace &&",
+        "                _hasPoseHistory &&",
+        "                alpha < 1.0f &&",
+        "                _posePrevious != null &&",
+        "                _poseCurrent != null;"
+      ]
+    ],
+    [
+      400,
+      1,
+      [
+        "                NativeArg.CenterPos = usePoseInterpolation",
+        "                    ? Vector3.Lerp(_posePrevious.CenterPos, _poseCurrent.CenterPos, alpha)",
+        "                    : _center.position;"
+      ]
+    ],
+    [
+      403,
+      1,
+      [
+        "                NativeArg.KneeLPos = usePoseInterpolation",
+        "                    ? Vector3.Lerp(_posePrevious.KneeLPos, _poseCurrent.KneeLPos, alpha)",
+        "                    : _kneeL.position;"
+      ]
+    ],
+    [
+      406,
+      1,
+      [
+        "                NativeArg.KneeRPos = usePoseInterpolation",
+        "                    ? Vector3.Lerp(_posePrevious.KneeRPos, _poseCurrent.KneeRPos, alpha)",
+        "                    : _kneeR.position;"
+      ]
+    ],
+    [
+      409,
+      1,
+      [
+        "                NativeArg.AnkleLPos = usePoseInterpolation",
+        "                    ? Vector3.Lerp(_posePrevious.AnkleLPos, _poseCurrent.AnkleLPos, alpha)",
+        "                    : _ankleL.position;"
+      ]
+    ],
+    [
+      412,
+      1,
+      [
+        "                NativeArg.AnkleRPos = usePoseInterpolation",
+        "                    ? Vector3.Lerp(_posePrevious.AnkleRPos, _poseCurrent.AnkleRPos, alpha)",
+        "                    : _ankleR.position;"
+      ]
+    ],
+    [
+      424,
+      1,
+      [
+        "            Quaternion fallbackParentRotation = _GetParentRotation();"
+      ]
+    ],
+    [
+      429,
+      0,
+      [
+        "",
+        "                // A skipped or reset panel must not report the previous frame's evaluation angle to the",
+        "                // native solve, so every entry starts from the \"no evaluation\" sentinel each step.",
+        "                if (isCySpringSolverSpace && (uint)i < (uint)NativeWorkingArray.Length)",
+        "                {",
+        "                    NativeSkirtWorking resetWork = NativeWorkingArray[i];",
+        "                    resetWork.Evaluation = -1.0f;",
+        "                    NativeWorkingArray[i] = resetWork;",
+        "                }"
+      ]
+    ],
+    [
+      439,
+      1,
+      [
+        "                bool interpolatePanel =",
+        "                    usePoseInterpolation &&",
+        "                    i < _posePrevious.SkirtRootPositions.Length &&",
+        "                    i < _poseCurrent.SkirtRootPositions.Length;",
+        "",
+        "                Vector3 skirtRootPos;",
+        "                Quaternion initWorldRotation;",
+        "",
+        "                if (interpolatePanel)",
+        "                {",
+        "                    skirtRootPos = Vector3.Lerp(",
+        "                        _posePrevious.SkirtRootPositions[i],",
+        "                        _poseCurrent.SkirtRootPositions[i],",
+        "                        alpha);",
+        "",
+        "                    initWorldRotation = Quaternion.Slerp(",
+        "                        _posePrevious.InitWorldRotations[i],",
+        "                        _poseCurrent.InitWorldRotations[i],",
+        "                        alpha);",
+        "                }",
+        "                else",
+        "                {",
+        "                    skirtRootPos = skirtData.SkirtRoot.position;",
+        "                    initWorldRotation =",
+        "                        GetParentRotation(skirtData, fallbackParentRotation) * skirtData.RootInitRotation;",
+        "                }",
+        "",
+        "                // ChildInitLocalPosition is a model-space offset, so it leaves that space only after being",
+        "                // scaled by the panel root's lossy scale. Without the scale the reconstructed rest child",
+        "                // position is wrong for every character whose BodyScale is not 1.0 (+2.54 degrees at 0.84,",
+        "                // -1.71 degrees at 1.12), which biases the whole knee evaluation.",
+        "                Vector3 scaledChildOffset =",
+        "                    Vector3.Scale(skirtData.ChildInitLocalPosition, skirtData.SkirtRoot.lossyScale);"
+      ]
+    ],
+    [
+      443,
+      1,
+      [
+        "                work.SkirtRootPos = skirtRootPos;"
+      ]
+    ],
+    [
+      445,
+      3,
+      [
+        "                work.SkirtInitChildPos = skirtRootPos + initWorldRotation * scaledChildOffset;"
+      ]
+    ],
+    [
+      731,
+      3,
+      []
+    ],
+    [
+      739,
+      0,
+      [
+        "",
+        "            RefreshAnkleCheckFlags();"
+      ]
+    ],
+    [
+      741,
+      1,
+      [
+        "        /// <summary>",
+        "        /// Recomputes the per-panel ankle collision flags from the current ankle collider radius.",
+        "        /// Ankle collision needs both an authored ankle joint and a positive collider radius: the",
+        "        /// native plugin still evaluates a lift angle (+40.6 degrees measured) when the ankle check is",
+        "        /// enabled with a zero radius, so the flag stays off otherwise. Re-run whenever the radius can",
+        "        /// change (skirt asset load, model scale, timeline expression offset).",
+        "        /// </summary>",
+        "        private void RefreshAnkleCheckFlags()",
+        "        {",
+        "            if (_skirtDataArray == null || NativeWorkingArray == null)",
+        "                return;",
+        "",
+        "            bool isAnkleLeftUsable = _ankleL != null && _ankleColliderRadius > 0.0f;",
+        "            bool isAnkleRightUsable = _ankleR != null && _ankleColliderRadius > 0.0f;",
+        "",
+        "            int count = Mathf.Min(_skirtDataArray.Length, NativeWorkingArray.Length);",
+        "",
+        "            for (int i = 0; i < count; i++)",
+        "            {",
+        "                SkirtData skirtData = _skirtDataArray[i];",
+        "",
+        "                if (skirtData == null)",
+        "                    continue;",
+        "",
+        "                NativeSkirtWorking work = NativeWorkingArray[i];",
+        "",
+        "                work.IsCheckRightAnkle =",
+        "                    (isAnkleRightUsable && skirtData.IsCheckRightLeg) ? 1 : 0;",
+        "                work.IsCheckLeftAnkle =",
+        "                    (isAnkleLeftUsable && skirtData.IsCheckLeftLeg) ? 1 : 0;",
+        "",
+        "                NativeWorkingArray[i] = work;",
+        "            }",
+        "        }",
+        "",
+        "        /// <summary>",
+        "        /// Resolves the joint transforms used by the knee guard. Ankles are optional: they are searched",
+        "        /// only when the caller has no authored asset (<paramref name=\"resolveAnkles\"/>), because an",
+        "        /// asset that leaves the ankle bones empty means the dress has no ankle collider at all.",
+        "        /// </summary>",
+        "        private void ResolveBasicBones(bool resolveAnkles = true)"
+      ]
+    ],
+    [
+      753,
+      0,
+      [
+        "",
+        "            if (!resolveAnkles)",
+        "                return;"
+      ]
+    ],
+    [
+      796,
+      2,
+      [
+        "            // An empty authored ankle name means \"this dress has no ankle collider\": clear whatever a",
+        "            // previous asset or the fallback search left on the field instead of keeping that joint alive.",
+        "            _ankleL = string.IsNullOrEmpty(data._ankleLBoneName)",
+        "                ? null",
+        "                : _GetBone(CachedTransform, data._ankleLBoneName);"
+      ]
+    ],
+    [
+      799,
+      2,
+      [
+        "            _ankleR = string.IsNullOrEmpty(data._ankleRBoneName)",
+        "                ? null",
+        "                : _GetBone(CachedTransform, data._ankleRBoneName);"
+      ]
+    ]
+  ]
+}

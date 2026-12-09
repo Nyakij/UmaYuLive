@@ -1,0 +1,78 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/UmaDatabase/UmaDataTypes.cs",
+  "base_sha256_lf": "420db516be82edc906e84df4d2e4606b981513a886933ab0a78a5ef2f084607d",
+  "target_sha256_lf": "f884824fcf8f861dec110e159031b4d0858b0c8e0ae62abc1de7de7a61373581",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      93,
+      0,
+      [
+        "    public int StageVariant;",
+        "    public int CyalumeVariant;"
+      ]
+    ],
+    [
+      98,
+      1,
+      [
+        "        string[] lines = data.Split('\\n');"
+      ]
+    ],
+    [
+      101,
+      1,
+      [
+        "            string line = lines[i].Trim();",
+        "            if (string.IsNullOrEmpty(line))",
+        "            {",
+        "                continue;",
+        "            }",
+        "            LiveSettings.Add(line.Split(','));"
+      ]
+    ],
+    [
+      103,
+      1,
+      [
+        "",
+        "        // The stage row is the line whose type column (col 1) equals \"1\":",
+        "        // col 2 = background id, col 3 = stage variant (_controller00N).",
+        "        foreach (var cols in LiveSettings)",
+        "        {",
+        "            if (cols.Length >= 3 && cols[1].Trim() == \"1\")",
+        "            {",
+        "                BackGroundId = cols[2].Trim();",
+        "                if (cols.Length > 3)",
+        "                {",
+        "                    int.TryParse(cols[3].Trim(), out StageVariant);",
+        "                }",
+        "                break;",
+        "            }",
+        "        }",
+        "",
+        "        // Cyalume controller row is the line whose type column (col 1) equals \"2\":",
+        "        // col 2 = cyalume controller variant (_controller00N).",
+        "        foreach (var cols in LiveSettings)",
+        "        {",
+        "            if (cols.Length >= 3 && cols[1].Trim() == \"2\")",
+        "            {",
+        "                if (int.TryParse(cols[2].Trim(), out int cv))",
+        "                {",
+        "                    CyalumeVariant = cv;",
+        "                }",
+        "                break;",
+        "            }",
+        "        }",
+        "",
+        "        // Legacy fallback: assume the second data row carries the background id.",
+        "        if (string.IsNullOrEmpty(BackGroundId) && LiveSettings.Count > 1 && LiveSettings[1].Length > 2)",
+        "        {",
+        "            BackGroundId = LiveSettings[1][2].Trim();",
+        "        }"
+      ]
+    ]
+  ]
+}

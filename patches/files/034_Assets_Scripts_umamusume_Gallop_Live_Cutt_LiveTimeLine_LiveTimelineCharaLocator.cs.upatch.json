@@ -1,0 +1,488 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimeLine/LiveTimelineCharaLocator.cs",
+  "base_sha256_lf": "7a603c8efd184813822736bb5a17f9ab71de84f96efce3df38baf34c315156ff",
+  "target_sha256_lf": "4bc81072929f5d6854a6bf19d7dac22fc171ea585c4dea79a4af7326c32a032e",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      2,
+      0,
+      [
+        "using System.Globalization;"
+      ]
+    ],
+    [
+      13,
+      0,
+      [
+        "        private Vector3 _liveCharaStandOriginPosition = Vector3.zero;",
+        "        private bool _liveCharaStandOriginCaptured;"
+      ]
+    ],
+    [
+      22,
+      0,
+      [
+        "        private Vector3 _liveCharaFormationOffset = Vector3.zero;"
+      ]
+    ],
+    [
+      27,
+      0,
+      [
+        "        private const float FallbackHeadHeightRatio = 0.92f;",
+        "        private const float FallbackChestHeightRatio = 0.72f;",
+        "        private const float FallbackWaistHeightRatio = 0.55f;",
+        "",
+        "        /// <summary>Reference divisor of `UmaContainerCharacter.SetHeight`",
+        "        /// (`BodyScale = height_cm / 160.7529`), used to recover a height in cm from the scale.</summary>",
+        "        private const float BodyScaleReferenceHeightCm = 160.7529f;",
+        "",
+        "        /// <summary>Body heights resolved once per model, keyed by",
+        "        /// <c>chara_id:dress_id:body_scale</c>, so every load of the same model yields the same",
+        "        /// camera anchors instead of re-reading an animation pose.</summary>",
+        "        private static readonly Dictionary<string, HeightSample> BodyHeightCache = new Dictionary<string, HeightSample>();",
+        ""
+      ]
+    ],
+    [
+      30,
+      0,
+      [
+        "",
+        "        private HeightSample _bodyHeights;",
+        "",
+        "        /// <summary>Head/Chest/Waist height above the character root plus the source it came from.</summary>",
+        "        private struct HeightSample",
+        "        {",
+        "            public float head;",
+        "            public float chest;",
+        "            public float waist;",
+        "            public string source;",
+        "",
+        "            public HeightSample(float head, float chest, float waist, string source)",
+        "            {",
+        "                this.head = head;",
+        "                this.chest = chest;",
+        "                this.waist = waist;",
+        "                this.source = source;",
+        "            }",
+        "        }",
+        "",
+        "        /// <summary>Measured Head/Chest/Waist offsets (x=head, y=chest, z=waist) used by the",
+        "        /// height camera anchors, for the load trace.</summary>",
+        "        public Vector3 BodyHeightOffsets => new Vector3(_bodyHeights.head, _bodyHeights.chest, _bodyHeights.waist);",
+        "",
+        "        /// <summary>Where <see cref=\"BodyHeightOffsets\"/> came from: <c>bind_pose</c>,",
+        "        /// <c>live_pose</c> or <c>fallback</c>.</summary>",
+        "        public string BodyHeightSource => _bodyHeights.source;"
+      ]
+    ],
+    [
+      44,
+      9,
+      [
+        "            Transform position = PositionTransform;"
+      ]
+    ],
+    [
+      58,
+      1,
+      [
+        "            ResolveBodyHeights();",
+        "",
+        "            _liveCharaHeightRatio = ResolveOfficialHeightRatio();",
+        "            _liveCharaHeightRatioBase = 1.0f;",
+        "        }",
+        "",
+        "        /// <summary>Official CUTT height ratio of the loaded model: its height normalised across the",
+        "        /// authored <see cref=\"LiveTimelineControl.BaseCharaHeightMin\"/> ..",
+        "        /// <see cref=\"LiveTimelineControl.BaseCharaHeightMax\"/> band, so <c>0</c> selects a camera",
+        "        /// layer key's shortest reference offset and <c>1</c> its tallest. `BodyScale`",
+        "        /// (`height / 160.7529`) is a different quantity and saturates near <c>1</c> for every",
+        "        /// character, so it must never be used as the ratio; a missing height falls back to the",
+        "        /// canonical <see cref=\"LiveTimelineControl.BaseCharaHeight\"/>.</summary>",
+        "        private float ResolveOfficialHeightRatio()",
+        "        {",
+        "            float heightCm = UmaContainer != null && UmaContainer.BodyScale > 0f",
+        "                ? UmaContainer.BodyScale * BodyScaleReferenceHeightCm",
+        "                : LiveTimelineControl.BaseCharaHeight;",
+        "            return Mathf.Clamp01((heightCm - LiveTimelineControl.BaseCharaHeightMin) / LiveTimelineControl.BaseCharaHeightDiff);",
+        "        }",
+        "",
+        "        /// <summary>`BodyScale` of the loaded model (`height / 160.7529`), exposed for diagnostics",
+        "        /// only; the camera layer keys read <see cref=\"liveCharaHeightRatio\"/>.</summary>",
+        "        public float liveCharaBodyScale => UmaContainer != null && UmaContainer.BodyScale > 0f ? UmaContainer.BodyScale : 1f;",
+        "",
+        "        /// <summary>Resolves Head/Chest/Waist heights once per model and caches them by",
+        "        /// <c>chara_id:dress_id:body_scale</c>, so the camera height anchors are identical on",
+        "        /// every load and never depend on the animation frame that happens to be playing.</summary>",
+        "        private void ResolveBodyHeights()",
+        "        {",
+        "            string key = BuildHeightCacheKey();",
+        "            if (BodyHeightCache.TryGetValue(key, out HeightSample cached))"
+      ]
+    ],
+    [
+      60,
+      1,
+      [
+        "                ApplyBodyHeights(cached);",
+        "                return;"
+      ]
+    ],
+    [
+      63,
+      1,
+      [
+        "            float scale = UmaContainer != null && UmaContainer.BodyScale > 0f ? UmaContainer.BodyScale : 1.0f;",
+        "            HeightSample sample;",
+        "            if (!TryMeasureBindHeights(scale, out sample))"
+      ]
+    ],
+    [
+      65,
+      1,
+      [
+        "                sample = MeasureLiveHeights(scale);"
+      ]
+    ],
+    [
+      68,
+      1,
+      [
+        "            BodyHeightCache[key] = sample;",
+        "            ApplyBodyHeights(sample);",
+        "        }",
+        "",
+        "        /// <summary>Applies one height sample to the cached fields and the public accessors.</summary>",
+        "        private void ApplyBodyHeights(HeightSample sample)",
+        "        {",
+        "            _bodyHeights = sample;",
+        "            HeadHeght = sample.head;",
+        "            ChestHeght = sample.chest;",
+        "            WaistHeght = sample.waist;",
+        "        }",
+        "",
+        "        /// <summary>Builds the per-model cache key from the character id, dress id and body scale.</summary>",
+        "        private string BuildHeightCacheKey()",
+        "        {",
+        "            int charaId = UmaContainer != null && UmaContainer.CharaEntry != null ? UmaContainer.CharaEntry.Id : 0;",
+        "            int dressId = 0;",
+        "            if (UmaContainer != null && UmaContainer.CharaData != null &&",
+        "                UmaContainer.CharaData.Table != null &&",
+        "                UmaContainer.CharaData.Table.Columns.Contains(\"dress_id\"))"
+      ]
+    ],
+    [
+      70,
+      1,
+      [
+        "                dressId = Convert.ToInt32(UmaContainer.CharaData[\"dress_id\"]);"
+      ]
+    ],
+    [
+      73,
+      1,
+      [
+        "            float scale = UmaContainer != null && UmaContainer.BodyScale > 0f ? UmaContainer.BodyScale : 1.0f;",
+        "            return string.Format(CultureInfo.InvariantCulture, \"{0}:{1}:{2:F4}\", charaId, dressId, scale);",
+        "        }",
+        "",
+        "        /// <summary>Measures the three body-part heights from the model bind-pose snapshot taken at",
+        "        /// load (<c>UmaContainer.InitBoneTransform</c>), expressed against the character stand node",
+        "        /// so formation offsets, stand placement and playback time cannot change the result.</summary>",
+        "        private bool TryMeasureBindHeights(float scale, out HeightSample sample)",
+        "        {",
+        "            sample = default;",
+        "            Dictionary<Transform, (Vector3 pos, Quaternion rot)> bind =",
+        "                UmaContainer != null ? UmaContainer.InitBoneTransform : null;",
+        "            if (bind == null || bind.Count == 0) return false;",
+        "",
+        "            Transform frame = UmaContainer.transform.parent != null ? UmaContainer.transform.parent : UmaContainer.transform;",
+        "            float baseY = frame.position.y;",
+        "",
+        "            if (!TryBindHeight(bind, \"Head\", baseY, scale, out float head)) return false;",
+        "            if (!TryBindHeight(bind, \"Chest\", baseY, scale, out float chest)) return false;",
+        "            if (!TryBindHeight(bind, \"Waist\", baseY, scale, out float waist)) return false;",
+        "",
+        "            head += 0.1f * scale;",
+        "",
+        "            if (head < 0.5f || chest < 0.3f || waist < 0.2f || head <= chest || chest < waist) return false;",
+        "",
+        "            sample = new HeightSample(head, chest, waist, \"bind_pose\");",
+        "            return true;",
+        "        }",
+        "",
+        "        /// <summary>Reads one bone height from the bind snapshot; the snapshot stores world",
+        "        /// positions captured before animation and before the body scale was applied.</summary>",
+        "        private bool TryBindHeight(",
+        "            Dictionary<Transform, (Vector3 pos, Quaternion rot)> bind,",
+        "            string boneName,",
+        "            float baseY,",
+        "            float scale,",
+        "            out float height)",
+        "        {",
+        "            height = 0f;",
+        "            Transform bone = GetBone(boneName);",
+        "            if (bone == null || !bind.TryGetValue(bone, out (Vector3 pos, Quaternion rot) bindPose)) return false;",
+        "",
+        "            height = (bindPose.pos.y - baseY) * scale;",
+        "            return true;",
+        "        }",
+        "",
+        "        /// <summary>Fallback measurement from the current pose, used only when the bind snapshot is",
+        "        /// unavailable. Keeps the historical ratios for missing bones.</summary>",
+        "        private HeightSample MeasureLiveHeights(float scale)",
+        "        {",
+        "            float bodyHeight = LiveTimelineControl.BaseCharaHeight * 0.01f * scale;",
+        "            float headHeight = 0f;",
+        "            float chestHeight = 0f;",
+        "            float waistHeight = 0f;",
+        "",
+        "            Transform position = PositionTransform;",
+        "            if (position != null)",
+        "            {",
+        "                Transform head = GetBone(\"Head\");",
+        "                Transform chest = GetBone(\"Chest\");",
+        "                Transform waist = GetBone(\"Waist\");",
+        "",
+        "                headHeight = head != null",
+        "                    ? (position.InverseTransformPoint(head.position).y + 0.1f) * scale",
+        "                    : 0f;",
+        "                chestHeight = chest != null",
+        "                    ? position.InverseTransformPoint(chest.position).y * scale",
+        "                    : 0f;",
+        "                waistHeight = waist != null",
+        "                    ? position.InverseTransformPoint(waist.position).y * scale",
+        "                    : 0f;",
+        "            }",
+        "",
+        "            string source = \"live_pose\";",
+        "",
+        "            if (headHeight <= 0.5f)",
+        "            {",
+        "                headHeight = bodyHeight * FallbackHeadHeightRatio;",
+        "                source = \"fallback\";",
+        "            }",
+        "",
+        "            if (chestHeight <= 0.3f)",
+        "            {",
+        "                chestHeight = bodyHeight * FallbackChestHeightRatio;",
+        "                source = \"fallback\";",
+        "            }",
+        "",
+        "            if (waistHeight <= 0.2f)",
+        "            {",
+        "                waistHeight = bodyHeight * FallbackWaistHeightRatio;",
+        "                source = \"fallback\";",
+        "            }",
+        "",
+        "            return new HeightSample(headHeight, chestHeight, waistHeight, source);",
+        "        }",
+        "",
+        "        /// <summary>Re-captures the standing position of the character relative to its root.",
+        "        /// Body heights are resolved once in the constructor from the bind pose, so they are not",
+        "        /// re-read here and cannot drift with the animation pose.</summary>",
+        "        public void RefreshInitialPosition()",
+        "        {",
+        "            Transform position = PositionTransform;",
+        "            if (position == null) return;",
+        "",
+        "            _liveCharaInitialPosition = position.position;",
+        "            _liveParentDefaultTransform = position.parent;",
+        "            _liveParentTransform = position.parent;",
+        "",
+        "            _liveCharaHeightRatio = ResolveOfficialHeightRatio();",
+        "            _liveCharaHeightRatioBase = 1.0f;"
+      ]
+    ],
+    [
+      135,
+      0,
+      [
+        "        /// <summary>World position of the character stand node captured before the frame-0",
+        "        /// formation offset is applied. Falls back to <see cref=\"liveCharaInitialPosition\"/> when",
+        "        /// no pre-offset capture happened, which keeps the previous behaviour intact.</summary>",
+        "        public Vector3 liveCharaStandOriginPosition",
+        "        {",
+        "            get => _liveCharaStandOriginCaptured ? _liveCharaStandOriginPosition : _liveCharaInitialPosition;",
+        "            set",
+        "            {",
+        "                _liveCharaStandOriginPosition = value;",
+        "                _liveCharaStandOriginCaptured = true;",
+        "            }",
+        "        }",
+        ""
+      ]
+    ],
+    [
+      191,
+      1,
+      [
+        "                float groundY = PositionTransform != null ? PositionTransform.position.y : 0f;",
+        "                return new Vector3(chest.x, groundY, chest.z);"
+      ]
+    ],
+    [
+      195,
+      2,
+      [
+        "        /// <summary>",
+        "        /// Anchor mode specifying whether anchor properties use dynamic formation position",
+        "        /// or frame-0 initial position. Defaults to InitialFrame0 (upstream / baseline).",
+        "        /// </summary>",
+        "        public CameraAnchorMode AnchorMode = CameraAnchorMode.InitialFrame0;"
+      ]
+    ],
+    [
+      198,
+      2,
+      [
+        "        /// <summary>Compatibility helper for legacy anchor flag.</summary>",
+        "        public bool UseCurrentFormationAnchor",
+        "        {",
+        "            get => AnchorMode == CameraAnchorMode.CurrentFormation;",
+        "            set => AnchorMode = value ? CameraAnchorMode.CurrentFormation : CameraAnchorMode.InitialFrame0;",
+        "        }"
+      ]
+    ],
+    [
+      201,
+      2,
+      [
+        "        private Vector3 CurrentAnchorPosition",
+        "        {",
+        "            get",
+        "            {",
+        "                if (AnchorMode == CameraAnchorMode.CurrentFormation)",
+        "                {",
+        "                    Transform t = PositionTransform;",
+        "                    return t != null ? t.position : _liveCharaInitialPosition;",
+        "                }",
+        "                return _liveCharaInitialPosition;",
+        "            }",
+        "        }"
+      ]
+    ],
+    [
+      204,
+      2,
+      [
+        "        public Vector3 liveCharaConstHeightHeadPosition",
+        "        {",
+        "            get",
+        "            {",
+        "                Vector3 p = CurrentAnchorPosition;",
+        "                return new Vector3(p.x, p.y + HeadHeght, p.z);",
+        "            }",
+        "        }"
+      ]
+    ],
+    [
+      207,
+      2,
+      [
+        "        public Vector3 liveCharaConstHeightWaistPosition",
+        "        {",
+        "            get",
+        "            {",
+        "                Vector3 p = CurrentAnchorPosition;",
+        "                return new Vector3(p.x, p.y + WaistHeght, p.z);",
+        "            }",
+        "        }"
+      ]
+    ],
+    [
+      210,
+      2,
+      [
+        "        public Vector3 liveCharaConstHeightChestPosition",
+        "        {",
+        "            get",
+        "            {",
+        "                Vector3 p = CurrentAnchorPosition;",
+        "                return new Vector3(p.x, p.y + ChestHeght, p.z);",
+        "            }",
+        "        }",
+        "",
+        "        public Vector3 liveCharaConstHeightFootPosition",
+        "        {",
+        "            get",
+        "            {",
+        "                Vector3 p = CurrentAnchorPosition;",
+        "                return new Vector3(p.x, p.y, p.z);",
+        "            }",
+        "        }",
+        "",
+        "        /// <summary>Anchor XZ for the Init* camera parts: the live formation position when the",
+        "        /// song anchors on the current formation, otherwise the stand origin captured before the",
+        "        /// frame-0 formation offset. Authored Init*Height keys already carry the formation",
+        "        /// displacement, so anchoring on the post-offset position shifted them twice.</summary>",
+        "        private Vector3 HeightAnchorPosition",
+        "        {",
+        "            get",
+        "            {",
+        "                if (AnchorMode == CameraAnchorMode.CurrentFormation)",
+        "                {",
+        "                    Transform t = PositionTransform;",
+        "                    return t != null ? t.position : liveCharaStandOriginPosition;",
+        "                }",
+        "                return liveCharaStandOriginPosition;",
+        "            }",
+        "        }",
+        "",
+        "        /// <summary>Part-height anchors for the Init* camera parts:",
+        "        /// uses the stand origin XZ, with Y set to the measured body part height.</summary>",
+        "        public Vector3 liveCharaInitialHeightHeadPosition",
+        "        {",
+        "            get",
+        "            {",
+        "                Vector3 p = HeightAnchorPosition;",
+        "                return new Vector3(p.x, HeadHeght, p.z);",
+        "            }",
+        "        }",
+        "",
+        "        public Vector3 liveCharaInitialHeightWaistPosition",
+        "        {",
+        "            get",
+        "            {",
+        "                Vector3 p = HeightAnchorPosition;",
+        "                return new Vector3(p.x, WaistHeght, p.z);",
+        "            }",
+        "        }",
+        "",
+        "        public Vector3 liveCharaInitialHeightChestPosition",
+        "        {",
+        "            get",
+        "            {",
+        "                Vector3 p = HeightAnchorPosition;",
+        "                return new Vector3(p.x, ChestHeght, p.z);",
+        "            }",
+        "        }"
+      ]
+    ],
+    [
+      257,
+      3,
+      [
+        "                float scale = UmaContainer != null && UmaContainer.BodyScale > 0f ? UmaContainer.BodyScale : 1.0f;",
+        "                return LiveTimelineControl.BaseCharaHeight * scale;"
+      ]
+    ],
+    [
+      279,
+      0,
+      [
+        "        }",
+        "",
+        "        public Vector3 liveCharaFormationOffset",
+        "        {",
+        "            get => _liveCharaFormationOffset;",
+        "            set => _liveCharaFormationOffset = value;"
+      ]
+    ]
+  ]
+}

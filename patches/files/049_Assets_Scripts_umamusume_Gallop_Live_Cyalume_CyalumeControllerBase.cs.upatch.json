@@ -1,0 +1,199 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Cyalume/CyalumeControllerBase.cs",
+  "base_sha256_lf": "b74e3f8bffe390165a7c2e375969192ec534bfa41a182a3350f4ad8c06b69283",
+  "target_sha256_lf": "21d9505d154eea106d5fbe89ecd8938b4619e2c59d61afc486e2a957c5e51e55",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      21,
+      0,
+      [
+        "        public static int Diag1195ScanCount = 0;",
+        ""
+      ]
+    ],
+    [
+      43,
+      1,
+      [
+        "        protected static readonly int CyalumeGroupMatrixPropertyId = Shader.PropertyToID(\"_CyalumeGroupMatrix\");"
+      ]
+    ],
+    [
+      140,
+      1,
+      [
+        "        public virtual void SetVisibleCyalume(bool enabled)"
+      ]
+    ],
+    [
+      204,
+      1,
+      [
+        "            {",
+        "                _customCyalumeShader = Shader.Find(_customCyalumeShaderName) ??",
+        "                                       Shader.Find(\"Custom/CyalumeSimpleOfficialLike\") ??",
+        "                                       Shader.Find(\"Custom/CyalumeSimple_OfficialLike\");",
+        "            }"
+      ]
+    ],
+    [
+      248,
+      0,
+      [
+        "",
+        "            bool isLive1195 = Director.instance != null && Director.instance.MusicId == 1195;",
+        "            if (isLive1195)",
+        "            {",
+        "                bool hasSlotToReplace = false;",
+        "                for (int i = 0; i < materials.Length; i++)",
+        "                {",
+        "                    var material = materials[i];",
+        "                    if (material != null && IsOfficialCyalumeMaterial(material) && material.shader != replacementShader)",
+        "                    {",
+        "                        hasSlotToReplace = true;",
+        "                        break;",
+        "                    }",
+        "                }",
+        "",
+        "                if (!hasSlotToReplace)",
+        "                    return 0;",
+        "            }"
+      ]
+    ],
+    [
+      335,
+      0,
+      [
+        "            ApplyNearFadeDefaults(replacementMaterial);",
+        ""
+      ]
+    ],
+    [
+      336,
+      0,
+      [
+        "        }",
+        "",
+        "        /// <summary>The near-camera fade band of the cyalume shader, in metres, kept just outside",
+        "        /// the live camera's 0.5 m near clip plane so a quad can never be sliced by it.</summary>",
+        "        private const float NearFadeStartMeters = 0.65f;",
+        "        private const float NearFadeEndMeters = 1.35f;",
+        "",
+        "        /// <summary>Writes the near-fade band into a material that exposes it, so a material created",
+        "        /// from an official shader (which lacks the property) still fades instead of defaulting to",
+        "        /// a zero-width band.</summary>",
+        "        protected static void ApplyNearFadeDefaults(Material material)",
+        "        {",
+        "            if (material == null)",
+        "                return;",
+        "",
+        "            if (material.HasProperty(\"_NearFadeStart\"))",
+        "                material.SetFloat(\"_NearFadeStart\", NearFadeStartMeters);",
+        "            if (material.HasProperty(\"_NearFadeEnd\"))",
+        "                material.SetFloat(\"_NearFadeEnd\", NearFadeEndMeters);"
+      ]
+    ],
+    [
+      420,
+      0,
+      [
+        "            Diag1195ScanCount++;"
+      ]
+    ],
+    [
+      537,
+      0,
+      [
+        "            string normalizedShader = shaderName.Replace('/', '_');",
+        "            string normalizedTarget = _officialCyalumeShaderName != null ? _officialCyalumeShaderName.Replace('/', '_') : string.Empty;",
+        "            string normalizedPrefix = _officialCyalumeShaderPrefix != null ? _officialCyalumeShaderPrefix.Replace('/', '_') : string.Empty;",
+        ""
+      ]
+    ],
+    [
+      538,
+      1,
+      [
+        "                (string.Equals(shaderName, _officialCyalumeShaderName, StringComparison.OrdinalIgnoreCase) ||",
+        "                 string.Equals(normalizedShader, normalizedTarget, StringComparison.OrdinalIgnoreCase) ||",
+        "                 string.Equals(shaderName, \"Gallop/3D/Live/Cyalume/CyalumeDefault\", StringComparison.OrdinalIgnoreCase) ||",
+        "                 string.Equals(shaderName, \"Gallop/3D/Live/Cyalume/CyalumeDefault_hq\", StringComparison.OrdinalIgnoreCase)))"
+      ]
+    ],
+    [
+      544,
+      1,
+      [
+        "                (shaderName.StartsWith(_officialCyalumeShaderPrefix, StringComparison.OrdinalIgnoreCase) ||",
+        "                 normalizedShader.StartsWith(normalizedPrefix, StringComparison.OrdinalIgnoreCase) ||",
+        "                 shaderName.StartsWith(\"Gallop/3D/Live/Cyalume/\", StringComparison.OrdinalIgnoreCase)))",
+        "            {",
+        "                return true;",
+        "            }",
+        "",
+        "            if (shaderName.IndexOf(\"CyalumeDefault\", StringComparison.OrdinalIgnoreCase) >= 0 ||",
+        "                shaderName.IndexOf(\"CyalumeSimple\", StringComparison.OrdinalIgnoreCase) >= 0)"
+      ]
+    ],
+    [
+      591,
+      0,
+      [
+        "",
+        "            ApplyNearFadeDefaults(material);"
+      ]
+    ],
+    [
+      790,
+      0,
+      [
+        "            var replacementShader = ResolveCustomCyalumeShader();"
+      ]
+    ],
+    [
+      796,
+      0,
+      [
+        "",
+        "                if (replacementShader != null)",
+        "                {",
+        "                    ApplyCustomShaderOverrideToRenderer(renderer, replacementShader);",
+        "                }"
+      ]
+    ],
+    [
+      805,
+      0,
+      [
+        "                bool slotsChanged = false;"
+      ]
+    ],
+    [
+      809,
+      0,
+      [
+        "                    {",
+        "                        if (replacementShader != null && IsOfficialCyalumeMaterial(material) && material.shader != replacementShader)",
+        "                        {",
+        "                            material.shader = replacementShader;",
+        "                            slotsChanged = true;",
+        "                        }"
+      ]
+    ],
+    [
+      810,
+      0,
+      [
+        "                    }",
+        "                }",
+        "",
+        "                if (slotsChanged)",
+        "                {",
+        "                    renderer.materials = slots;"
+      ]
+    ]
+  ]
+}

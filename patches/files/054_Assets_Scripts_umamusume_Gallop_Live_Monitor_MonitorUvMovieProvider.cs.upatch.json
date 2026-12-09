@@ -1,0 +1,78 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Monitor/MonitorUvMovieProvider.cs",
+  "base_sha256_lf": "a401b7b83a6f5e8d4bfbb1f7d1c4f1c1c78d2d3a1977137a2ae96371ebddc61c",
+  "target_sha256_lf": "6ff16c64da47985582f2db27fcd77fb273762657b971dade9a7e8eb9945c964a",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      251,
+      0,
+      [
+        "        public static MonitorUvMovieProvider Instance { get; private set; }",
+        "",
+        "        private void Awake()",
+        "        {",
+        "            if (Instance == null)",
+        "                Instance = this;",
+        "        }",
+        "",
+        "        private void OnDestroy()",
+        "        {",
+        "            if (Instance == this)",
+        "                Instance = null;",
+        "",
+        "            if (_neutralFallbackTexture != null)",
+        "            {",
+        "                Destroy(_neutralFallbackTexture);",
+        "                _neutralFallbackTexture = null;",
+        "            }",
+        "        }",
+        ""
+      ]
+    ],
+    [
+      272,
+      0,
+      [
+        "        private Texture2D _neutralFallbackTexture;",
+        ""
+      ]
+    ],
+    [
+      277,
+      0,
+      [
+        "",
+        "        /// <summary>Returns the neutral texture bound to a monitor panel when no authored UV",
+        "        /// movie or monitor-camera take covers the frame, so the material is never left with its",
+        "        /// untextured default (Phase F3). The texture is created once and released with the",
+        "        /// component.</summary>",
+        "        public Texture2D GetNeutralFallbackTexture()",
+        "        {",
+        "            if (_neutralFallbackTexture != null)",
+        "                return _neutralFallbackTexture;",
+        "",
+        "            const int size = 8;",
+        "            Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false, false)",
+        "            {",
+        "                name = \"UmaYuMonitorNeutralFallback\",",
+        "                wrapMode = TextureWrapMode.Clamp,",
+        "                filterMode = FilterMode.Bilinear,",
+        "            };",
+        "",
+        "            Color32 fill = new Color32(28, 28, 31, 255);",
+        "            Color32[] pixels = new Color32[size * size];",
+        "            for (int i = 0; i < pixels.Length; i++)",
+        "                pixels[i] = fill;",
+        "",
+        "            texture.SetPixels32(pixels);",
+        "            texture.Apply(false, true);",
+        "            _neutralFallbackTexture = texture;",
+        "            return _neutralFallbackTexture;",
+        "        }"
+      ]
+    ]
+  ]
+}

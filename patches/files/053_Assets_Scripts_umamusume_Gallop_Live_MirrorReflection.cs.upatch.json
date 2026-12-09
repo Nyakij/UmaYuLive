@@ -1,0 +1,128 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/MirrorReflection.cs",
+  "base_sha256_lf": "978a95a896d1f5b5c5f5a289ea4f07a0b01d4acfe33903e96ba3192f48616765",
+  "target_sha256_lf": "8318bc7c4945c06a7b9ca81f95be4a22b3d7a60d1e6bf22f79388e2cd03f8d18",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      18,
+      0,
+      [
+        "    public static int Diag1195ForceRenderCount = 0;"
+      ]
+    ],
+    [
+      72,
+      0,
+      [
+        "    /// <summary>",
+        "    /// When driven by an external coordinator (such as Director in Winning Live concerts),",
+        "    /// MirrorReflection skips its own LateUpdate render to prevent redundant multiple renders per frame.",
+        "    /// </summary>",
+        "    public bool DrivenExternally { get; set; }",
+        "",
+        "    private int _lastRenderedFrame = -1;",
+        "    private Camera _lastRenderedCamera;",
+        "    private Vector3 _lastCameraPos;",
+        "    private Quaternion _lastCameraRot;",
+        ""
+      ]
+    ],
+    [
+      80,
+      0,
+      [
+        "",
+        "    private readonly Plane[] _frustumPlanes = new Plane[6];"
+      ]
+    ],
+    [
+      96,
+      0,
+      [
+        "",
+        "    /// <summary>True when the mirror surface is enabled and its bounds intersect the base",
+        "    /// camera frustum, so hidden mirrors can skip the extra reflection render.</summary>",
+        "    public bool IsVisibleInBaseCamera()",
+        "    {",
+        "        if (!_isEnabled || !_isEnabledMirrorCamera || !enabled || !gameObject.activeInHierarchy)",
+        "            return false;",
+        "",
+        "        if (_receivedMirrorMeshRenderer == null)",
+        "            _receivedMirrorMeshRenderer = GetComponent<Renderer>();",
+        "",
+        "        if (_receivedMirrorMeshRenderer == null || !_receivedMirrorMeshRenderer.enabled)",
+        "            return false;",
+        "",
+        "        if (_baseCamera == null)",
+        "            return true;",
+        "",
+        "        GeometryUtility.CalculateFrustumPlanes(_baseCamera, _frustumPlanes);",
+        "        return GeometryUtility.TestPlanesAABB(_frustumPlanes, _receivedMirrorMeshRenderer.bounds);",
+        "    }"
+      ]
+    ],
+    [
+      196,
+      0,
+      [
+        "        _lastRenderedFrame = -1;",
+        "        _lastRenderedCamera = null;"
+      ]
+    ],
+    [
+      201,
+      0,
+      [
+        "            return;",
+        "",
+        "        if (DrivenExternally)"
+      ]
+    ],
+    [
+      897,
+      1,
+      [
+        "    public void ForceRenderOnce(bool force = false)"
+      ]
+    ],
+    [
+      899,
+      0,
+      [
+        "        bool isDrivenExternally = Gallop.Live.Director.instance != null && Gallop.Live.Director.instance.CurrentProfile.MirrorPolicy == Gallop.Live.MirrorReflectionPolicy.DrivenExternally;",
+        "",
+        "        if (isDrivenExternally && !force && _lastRenderedFrame == Time.frameCount)",
+        "        {",
+        "            if (_lastRenderedCamera == _baseCamera && _baseCamera != null &&",
+        "                _baseCamera.transform.position == _lastCameraPos &&",
+        "                _baseCamera.transform.rotation == _lastCameraRot)",
+        "            {",
+        "                return;",
+        "            }",
+        "        }",
+        "",
+        "        Diag1195ForceRenderCount++;"
+      ]
+    ],
+    [
+      941,
+      0,
+      [
+        "",
+        "            if (isDrivenExternally)",
+        "            {",
+        "                _lastRenderedFrame = Time.frameCount;",
+        "                _lastRenderedCamera = _baseCamera;",
+        "                if (_baseCamera != null)",
+        "                {",
+        "                    _lastCameraPos = _baseCamera.transform.position;",
+        "                    _lastCameraRot = _baseCamera.transform.rotation;",
+        "                }",
+        "            }"
+      ]
+    ]
+  ]
+}

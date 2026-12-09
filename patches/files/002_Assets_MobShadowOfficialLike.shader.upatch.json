@@ -1,0 +1,209 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/MobShadowOfficialLike.shader",
+  "base_sha256_lf": "f6bea25da997e522919dac36d503153a8d6d924a0c1abccf82368c324d14f1ee",
+  "target_sha256_lf": "ee99f1f94486cc528726ac909dba618df08dfcf3e97ae13f7dacd2ae1f914413",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      6,
+      0,
+      [
+        "        _MobColor (\"Mob Color\", Color) = (0.08, 0.06, 0.05, 1.0)",
+        "        _NearFadeStart (\"Near Fade Start (m)\", Float) = 0.65",
+        "        _NearFadeEnd (\"Near Fade End (m)\", Float) = 1.35"
+      ]
+    ],
+    [
+      14,
+      1,
+      [
+        "            \"RenderType\"=\"TransparentCutout\""
+      ]
+    ],
+    [
+      39,
+      0,
+      [
+        "                float _NearFadeStart;",
+        "                float _NearFadeEnd;"
+      ]
+    ],
+    [
+      43,
+      0,
+      [
+        "            float4x4 _MobGroupMatrix[11];"
+      ]
+    ],
+    [
+      44,
+      0,
+      [
+        "            float4 _MobMaskPosArray[11];",
+        "            float _MobMaskCount;"
+      ]
+    ],
+    [
+      48,
+      0,
+      [
+        "                float3 normalOS : NORMAL;"
+      ]
+    ],
+    [
+      49,
+      0,
+      [
+        "                float4 uv1 : TEXCOORD1;",
+        "                float4 uv2 : TEXCOORD2;",
+        "                float4 color : COLOR;"
+      ]
+    ],
+    [
+      56,
+      0,
+      [
+        "                float4 color : COLOR;",
+        "                float fade : TEXCOORD2;"
+      ]
+    ],
+    [
+      57,
+      0,
+      [
+        "",
+        "            // A silhouette inside one of the authored audience mask spheres is hidden so the",
+        "            // foreground audience hands stay readable; an empty mask set leaves it untouched.",
+        "            float MobMaskVisibility(float3 posWS)",
+        "            {",
+        "                if (_MobMaskCount <= 0.0)",
+        "                    return 1.0;",
+        "",
+        "                float visible = 1.0;",
+        "                [unroll]",
+        "                for (int i = 0; i < 11; i++)",
+        "                {",
+        "                    if (i >= (int)_MobMaskCount)",
+        "                        break;",
+        "",
+        "                    float4 sphere = _MobMaskPosArray[i];",
+        "                    if (sphere.w <= 0.0)",
+        "                        continue;",
+        "",
+        "                    if (distance(posWS, sphere.xyz) < sphere.w)",
+        "                        visible = 0.0;",
+        "                }",
+        "                return visible;",
+        "            }"
+      ]
+    ],
+    [
+      61,
+      3,
+      [
+        "",
+        "                // The mob group index is authored in TEXCOORD2.y; the CUTT MobControlKeys track",
+        "                // writes its delta TRS into the matching slot of the group matrix array.",
+        "                int group = clamp((int)round(IN.uv2.y), 0, 10);",
+        "                float3 posWS = TransformObjectToWorld(IN.positionOS.xyz);",
+        "                posWS = mul(_MobGroupMatrix[group], float4(posWS, 1.0)).xyz;",
+        "",
+        "                // Silhouettes crossing the camera near plane would smear across the frame, so they",
+        "                // fade out before they reach it.",
+        "                float distToCam = distance(posWS, _WorldSpaceCameraPos);",
+        "                float fade = smoothstep(_NearFadeStart, _NearFadeEnd, max(distToCam, 1e-4));",
+        "                fade *= MobMaskVisibility(posWS);",
+        "",
+        "                OUT.positionCS = TransformWorldToHClip(posWS);",
+        "                OUT.worldPos = posWS;"
+      ]
+    ],
+    [
+      65,
+      0,
+      [
+        "                OUT.color = IN.color;",
+        "                OUT.fade = fade;"
+      ]
+    ],
+    [
+      66,
+      36,
+      []
+    ],
+    [
+      106,
+      2,
+      [
+        "                float4 col = _MobColor;",
+        "                if (col.a <= 0.001)",
+        "                {",
+        "                    col = float4(0.08, 0.06, 0.05, 1.0);",
+        "                }"
+      ]
+    ],
+    [
+      109,
+      2,
+      [
+        "                float4 texCol = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);",
+        "                float alpha = texCol.a;",
+        "",
+        "                if (alpha < 0.01)"
+      ]
+    ],
+    [
+      112,
+      18,
+      [
+        "                    [unroll]",
+        "                    for (int i = 0; i < 11; i++)"
+      ]
+    ],
+    [
+      131,
+      2,
+      [
+        "                        float4x4 groupMtx = _CyalumeGroupMatrix[i];",
+        "                        float3 translation = float3(groupMtx[0][3], groupMtx[1][3], groupMtx[2][3]);",
+        "                        float3 axisX = float3(groupMtx[0][0], groupMtx[1][0], groupMtx[2][0]);",
+        "                        float3 axisY = float3(groupMtx[0][1], groupMtx[1][1], groupMtx[2][1]);",
+        "                        float3 axisZ = float3(groupMtx[0][2], groupMtx[1][2], groupMtx[2][2]);",
+        "                        float3 d = IN.worldPos - translation;",
+        "                        float sx2 = max(dot(axisX, axisX), 1e-8);",
+        "                        float sy2 = max(dot(axisY, axisY), 1e-8);",
+        "                        float sz2 = max(dot(axisZ, axisZ), 1e-8);",
+        "                        float3 localPos = float3(dot(d, axisX) / sx2, dot(d, axisY) / sy2, dot(d, axisZ) / sz2);",
+        "                        float2 projUV = localPos.xz + 0.5;",
+        "                        if (projUV.x >= 0.0 && projUV.x <= 1.0 && projUV.y >= 0.0 && projUV.y <= 1.0)",
+        "                        {",
+        "                            float4 pCol = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, projUV);",
+        "                            if (pCol.a > alpha)",
+        "                            {",
+        "                                alpha = pCol.a;",
+        "                                texCol = pCol;",
+        "                            }",
+        "                        }"
+      ]
+    ],
+    [
+      136,
+      6,
+      [
+        "                col.rgb *= texCol.rgb;",
+        "                col.a *= alpha * IN.fade;",
+        "                clip(col.a - _ClipThreshold);",
+        "                return col;"
+      ]
+    ],
+    [
+      147,
+      0,
+      [
+        ""
+      ]
+    ]
+  ]
+}

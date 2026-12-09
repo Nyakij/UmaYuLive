@@ -1,0 +1,66 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Resources/Prefabs/Live.prefab",
+  "base_sha256_lf": "def5c414ac0ba536195d43da6fa2cf17123318b14cf28e52b0d5efe2d0dccd50",
+  "target_sha256_lf": "331be087736402908a7e5d20aeb1b401759d297a67d39e534ec22b3729fbc324",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      237,
+      1,
+      [
+        "    m_Bits: 4294967295"
+      ]
+    ],
+    [
+      240,
+      1,
+      [
+        "  m_RenderPostProcessing: 1"
+      ]
+    ],
+    [
+      424,
+      1,
+      [
+        "    m_Bits: 4294967295"
+      ]
+    ],
+    [
+      427,
+      1,
+      [
+        "  m_RenderPostProcessing: 1"
+      ]
+    ],
+    [
+      586,
+      1,
+      [
+        "    m_Bits: 4294967295"
+      ]
+    ],
+    [
+      589,
+      1,
+      [
+        "  m_RenderPostProcessing: 1"
+      ]
+    ],
+    [
+      767,
+      1,
+      [
+        "    m_Bits: 4294967295"
+      ]
+    ],
+    [
+      770,
+      1,
+      [
+        "  m_RenderPostProcessing: 1"
+      ]
+    ]
+  ]
+}

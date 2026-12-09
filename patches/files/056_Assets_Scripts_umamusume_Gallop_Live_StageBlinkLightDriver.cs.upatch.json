@@ -1,0 +1,49 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/StageBlinkLightDriver.cs",
+  "base_sha256_lf": "4101063a91155aa5f02bbec2eccbd08ddc70afeccc6d03d2c57bce933e873b1a",
+  "target_sha256_lf": "e00945b97a0a22f3b0f623745736777f840a29f4f48625f0b26c963946a7f74a",
+  "target_bom": true,
+  "target_eol": "\n",
+  "ops": [
+    [
+      46,
+      0,
+      [
+        "",
+        "        private static readonly List<StageBlinkLightDriver> s_activeDrivers = new List<StageBlinkLightDriver>(16);",
+        "",
+        "        /// <summary>Drivers currently enabled in the scene. Maintained by OnEnable/OnDisable so",
+        "        /// the timeline can resolve blink-light colors without scanning the scene each frame.</summary>",
+        "        public static IReadOnlyList<StageBlinkLightDriver> ActiveDrivers => s_activeDrivers;"
+      ]
+    ],
+    [
+      234,
+      0,
+      [
+        "            if (!s_activeDrivers.Contains(this))",
+        "                s_activeDrivers.Add(this);",
+        ""
+      ]
+    ],
+    [
+      239,
+      0,
+      [
+        "            s_activeDrivers.Remove(this);",
+        ""
+      ]
+    ],
+    [
+      345,
+      54,
+      []
+    ],
+    [
+      1079,
+      29,
+      []
+    ]
+  ]
+}

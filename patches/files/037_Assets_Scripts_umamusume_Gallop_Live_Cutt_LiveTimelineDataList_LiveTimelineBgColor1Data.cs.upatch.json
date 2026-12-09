@@ -1,0 +1,56 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineBgColor1Data.cs",
+  "base_sha256_lf": "13d9bdfafa271e15b21687559ce31e22ee18c0d24d98027c06a2f0d55eade388",
+  "target_sha256_lf": "eb9a0058d82c7ca7938dfe7627386f5b263ea7101ef2fb7e4eab796534f47b5f",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      25,
+      2,
+      [
+        "        private const LiveTimelineKeyAttribute AttrSilhouette = (LiveTimelineKeyAttribute)(1 << 15);",
+        "        private const LiveTimelineKeyAttribute AttrSyncBlinkLight = (LiveTimelineKeyAttribute)(1 << 17);"
+      ]
+    ],
+    [
+      60,
+      2,
+      [
+        "        // The key carries two independent bitfields: `flags` is the LiveCharaPosition mask of the",
+        "        // slots the key recolors, while the key-attribute bits (silhouette / blink-light sync)",
+        "        // live in the base `attribute` field. Reading them from `flags` made every key whose mask",
+        "        // contains Place17 look blink-synced and hid the authored ones.",
+        "        public bool IsSilhouette => (attribute & AttrSilhouette) != 0;",
+        "        public bool IsSyncBlinkLight => (attribute & AttrSyncBlinkLight) != 0;"
+      ]
+    ],
+    [
+      86,
+      0,
+      [
+        "",
+        "        /// <summary>Name prefix the game uses for the per-character recolor groups.</summary>",
+        "        private const string CharacterTrackPrefix = \"Chara\";",
+        "",
+        "        /// <summary>True when a BgColor1 group recolors characters, i.e. its <c>color</c> /",
+        "        /// <c>toonBrightColor</c> are a character tint. Environment groups such as <c>BgBL</c>",
+        "        /// carry a stage lightmap modulate instead, so an emissive blink-light color must never be",
+        "        /// substituted there or the whole background washes out.</summary>",
+        "        public static bool IsCharacterRecolorGroup(string trackName, int[] targetCharaIds, int[] targetDressIds)",
+        "        {",
+        "            if (!string.IsNullOrEmpty(trackName) &&",
+        "                trackName.StartsWith(CharacterTrackPrefix, StringComparison.OrdinalIgnoreCase))",
+        "                return true;",
+        "",
+        "            return (targetCharaIds != null && targetCharaIds.Length > 0) ||",
+        "                   (targetDressIds != null && targetDressIds.Length > 0);",
+        "        }",
+        "",
+        "        public bool IsCharacterRecolor =>",
+        "            IsCharacterRecolorGroup(name, TargetCharaIdArray, TargetDressIdArray);"
+      ]
+    ]
+  ]
+}

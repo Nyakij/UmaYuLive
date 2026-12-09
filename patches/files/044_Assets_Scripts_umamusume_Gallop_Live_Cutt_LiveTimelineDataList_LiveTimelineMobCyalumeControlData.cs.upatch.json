@@ -1,0 +1,86 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineMobCyalumeControlData.cs",
+  "base_sha256_lf": "3b5c810fda9ad3afb387f4ddfd98a47e9bcfbae9f481b86b6bfeacafcfbd9919",
+  "target_sha256_lf": "59ca23f5f6645bdf80f2f659c5dd86ebca16b45deb2716cf96f9af58fb97303d",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      5,
+      0,
+      [
+        "    /// <summary>Control pose of one authored mob / cyalume group key, independent of the field",
+        "    /// spelling of the concrete serialized class (the official TypeTree capitalises the payload",
+        "    /// while the legacy project classes used lower-case names).</summary>",
+        "    public interface IMobCyalumeControlKey",
+        "    {",
+        "        Vector3 ControlPosition { get; }",
+        "        Vector3 ControlAngle { get; }",
+        "        Vector3 ControlScale { get; }",
+        "    }",
+        "",
+        "    /// <summary>Legacy control key (lower-case payload, read through the old",
+        "    /// <c>mobControlList</c> / <c>cyalumeControlList</c> fields).</summary>"
+      ]
+    ],
+    [
+      6,
+      1,
+      [
+        "    public class LiveTimelineKeyMobCyalumeControlData : LiveTimelineKeyWithInterpolate, IMobCyalumeControlKey"
+      ]
+    ],
+    [
+      15,
+      0,
+      [
+        "",
+        "        public Vector3 ControlPosition => position;",
+        "        public Vector3 ControlAngle => angle;",
+        "        public Vector3 ControlScale => scale;"
+      ]
+    ],
+    [
+      46,
+      0,
+      [
+        "    /// <summary>One key of an authored <c>CyalumeControlKeys</c> / <c>MobControlKeys</c> track.",
+        "    /// Field names match the official serialized TypeTree exactly (capitalised payload); the",
+        "    /// values are a per-group TRS pushed into the cyalume / mob group-matrix arrays.</summary>",
+        "    [Serializable]",
+        "    public class LiveTimelineKeyMobCyalumeControlOfficialData : LiveTimelineKeyWithInterpolate, IMobCyalumeControlKey",
+        "    {",
+        "        public override LiveTimelineKeyDataType dataType",
+        "        {",
+        "            get{return LiveTimelineKeyDataType.CyalumeControl;}",
+        "        }",
+        "",
+        "        public Vector3 Position;",
+        "        public Vector3 Angle;",
+        "        public Vector3 Scale = Vector3.one;",
+        "",
+        "        public Vector3 ControlPosition => Position;",
+        "        public Vector3 ControlAngle => Angle;",
+        "        public Vector3 ControlScale => Scale;",
+        "    }",
+        "",
+        "    [Serializable]",
+        "    public class LiveTimelineKeyMobCyalumeControlOfficialDataList",
+        "        : LiveTimelineKeyDataListTemplate<LiveTimelineKeyMobCyalumeControlOfficialData>",
+        "    {",
+        "    }",
+        "",
+        "    /// <summary>Authored control track of one cyalume / mob group; <c>GroupIndex</c> selects the",
+        "    /// slot of the shader group-matrix array (0..10).</summary>",
+        "    [Serializable]",
+        "    public class LiveTimelineMobCyalumeControlOfficialData : ILiveTimelineGroupDataWithName",
+        "    {",
+        "        public int GroupIndex;",
+        "        public LiveTimelineKeyMobCyalumeControlOfficialDataList Keys;",
+        "    }",
+        ""
+      ]
+    ]
+  ]
+}

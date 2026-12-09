@@ -1,0 +1,20 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "ProjectSettings/TagManager.asset",
+  "base_sha256_lf": "b5c021a525113f186f5779781e6a0b92cccd0dd8d477aae3b120223aab8648c1",
+  "target_sha256_lf": "2249ecd9c2fb57b63a604375ab4b837d2d059907373dacffad2d90cf64e3377f",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      35,
+      4,
+      [
+        "  - MultiCameraBank0",
+        "  - MultiCameraBank1",
+        "  - MultiCameraBank2",
+        "  - MultiCameraBank3"
+      ]
+    ]
+  ]
+}

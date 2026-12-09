@@ -1,0 +1,271 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/UmaViewerBuilder.cs",
+  "base_sha256_lf": "ceb004489b2be7a6110c4c793f0385a0a07a48a31cedeea533e9903dfa69ac04",
+  "target_sha256_lf": "35285e43ef4b980878569ffbb6babf6434aaa7e13188c6235dd08948f37284cb",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      303,
+      0,
+      [
+        "            else if (actualHeadCostumeId != \"00\")",
+        "            {",
+        "                string fallbackHeadClothPath =",
+        "                    UmaDatabaseController.HeadPath +",
+        "                    $\"chr{head_id}_00/clothes/\" +",
+        "                    $\"pfb_chr{head_id}_00_cloth00\";",
+        "",
+        "                if (Main.AbList.TryGetValue(fallbackHeadClothPath, out UmaDatabaseEntry fallbackClothAsset))",
+        "                {",
+        "                    Debug.Log($\"[UmaViewerBuilder] Load fallback head physics: {fallbackHeadClothPath}\");",
+        "                    umaContainer.LoadPhysics(fallbackClothAsset);",
+        "                }",
+        "                else",
+        "                {",
+        "                    Debug.LogWarning(",
+        "                        $\"[UmaViewerBuilder] Head physics not found: {headClothPath} (and fallback {fallbackHeadClothPath})\"",
+        "                    );",
+        "                }",
+        "            }"
+      ]
+    ],
+    [
+      362,
+      2,
+      []
+    ],
+    [
+      371,
+      0,
+      [
+        "        umaContainer.LoadPhysics();",
+        "        umaContainer.SetDynamicBoneEnable(ModelSettings.DynamicBoneEnable);"
+      ]
+    ],
+    [
+      626,
+      3,
+      []
+    ],
+    [
+      637,
+      0,
+      [
+        "        umaContainer.LoadPhysics();",
+        "        umaContainer.SetDynamicBoneEnable(ModelSettings.DynamicBoneEnable);"
+      ]
+    ],
+    [
+      657,
+      1,
+      [
+        "    public void LoadMiniUma(UmaContainerCharacter umaContainer, CharaEntry chara, string costumeId)"
+      ]
+    ],
+    [
+      770,
+      2,
+      [
+        "                if (Main.AbList.TryGetValue($\"{tailPath}clothes/pfb_{tailName}_cloth00\", out var asset1))",
+        "                {",
+        "                    umaContainer.LoadPhysics(asset1);",
+        "                }"
+      ]
+    ],
+    [
+      780,
+      6,
+      [
+        "        if (!umaContainer.IsLive && UI != null)",
+        "        {",
+        "            var matList = new List<Renderer>(umaContainer.GetComponentsInChildren<Renderer>());",
+        "            var eyemat = matList.FirstOrDefault(a => a.gameObject.name.Equals(\"M_Eye\"));",
+        "            var mouthmat = matList.FirstOrDefault(a => a.gameObject.name.Equals(\"M_Mouth\"));",
+        "            var eyebrowLmat = matList.FirstOrDefault(a => a.gameObject.name.Equals(\"M_Mayu_L\"));",
+        "            var eyebrowRmat = matList.FirstOrDefault(a => a.gameObject.name.Equals(\"M_Mayu_R\"));",
+        "            if (eyemat != null && mouthmat != null && eyebrowLmat != null && eyebrowRmat != null && UI.FacialList != null)",
+        "            {",
+        "                UI.LoadFacialPanelsMini(eyemat.material, eyebrowLmat.material, eyebrowRmat.material, mouthmat.material);",
+        "            }",
+        "        }"
+      ]
+    ],
+    [
+      790,
+      1,
+      [
+        "        if (!umaContainer.IsLive && Main.AbList.TryGetValue($\"3d/motion/mini/event/body/chara/chr{id}_00/anm_min_eve_chr{id}_00_idle01_loop\",out asset))"
+      ]
+    ],
+    [
+      795,
+      1,
+      []
+    ],
+    [
+      797,
+      1,
+      [
+        "        if (!umaContainer.IsLive && UI != null)",
+        "        {",
+        "            UI.ClearColorSetButtons();",
+        "        }"
+      ]
+    ],
+    [
+      858,
+      0,
+      [
+        "",
+        "                    if (mainLive.GetComponent<Gallop.Live.PostFilmOverlayDriver>() == null)",
+        "                        mainLive.AddComponent<Gallop.Live.PostFilmOverlayDriver>();"
+      ]
+    ],
+    [
+      1015,
+      2,
+      [
+        "        using (FileStream awbFile = File.OpenRead(awbPath))",
+        "        using (AwbReader awbReader = new AwbReader(awbFile))",
+        "        {",
+        "            foreach (Wave wave in awbReader.Waves)",
+        "            {",
+        "                var stream = new UmaWaveStream(awbReader, wave.WaveId);",
+        "                streams.Add(stream);",
+        "            }",
+        "        }"
+      ]
+    ],
+    [
+      1018,
+      8,
+      [
+        "        return streams;"
+      ]
+    ],
+    [
+      1034,
+      2,
+      [
+        "        using (FileStream awbFile = File.OpenRead(awbPath))",
+        "        using (AwbReader awbReader = new AwbReader(awbFile))",
+        "        {",
+        "            foreach (Wave wave in awbReader.Waves)",
+        "            {",
+        "                var stream = new UmaWaveStream(awbReader, wave.WaveId);",
+        "                var sampleProvider = stream.ToSampleProvider();"
+      ]
+    ],
+    [
+      1037,
+      4,
+      [
+        "                int channels = stream.WaveFormat.Channels;",
+        "                int bytesPerSample = stream.WaveFormat.BitsPerSample / 8;",
+        "                int sampleRate = stream.WaveFormat.SampleRate;"
+      ]
+    ],
+    [
+      1042,
+      3,
+      [
+        "                AudioClip clip = AudioClip.Create(",
+        "                    Path.GetFileNameWithoutExtension(awb.Name) + \"_\" + wave.WaveId.ToString(),",
+        "                    (int)(stream.Length / channels / bytesPerSample),",
+        "                    channels,",
+        "                    sampleRate,",
+        "                    true,",
+        "                    data => sampleProvider.Read(data, 0, data.Length),",
+        "                    position => stream.Position = (long)position * channels * bytesPerSample);"
+      ]
+    ],
+    [
+      1046,
+      10,
+      [
+        "                clips.Add(clip);",
+        "            }"
+      ]
+    ],
+    [
+      1066,
+      1,
+      [
+        "        if (Main == null || Main.AbList == null || !Main.AbList.TryGetValue(lyricsVar, out var lyricsAsset) || lyricsAsset == null)",
+        "        {",
+        "            return CurrentLyrics;",
+        "        }",
+        ""
+      ]
+    ],
+    [
+      1068,
+      0,
+      [
+        "        if (bundle == null) return CurrentLyrics;",
+        ""
+      ]
+    ],
+    [
+      1069,
+      1,
+      [
+        "        if (asset == null || string.IsNullOrEmpty(asset.text)) return CurrentLyrics;",
+        "",
+        "        string[] lines = asset.text.Split('\\n');"
+      ]
+    ],
+    [
+      1073,
+      2,
+      [
+        "            string line = lines[i].TrimEnd('\\r', '\\n');",
+        "            if (string.IsNullOrWhiteSpace(line)) continue;",
+        "",
+        "            int firstComma = line.IndexOf(',');",
+        "            if (firstComma < 0) continue;",
+        "",
+        "            string timeStr = line.Substring(0, firstComma).Trim();",
+        "            string textStr = line.Substring(firstComma + 1).Trim();",
+        "",
+        "            if (textStr.Length >= 2 && textStr.StartsWith(\"\\\"\") && textStr.EndsWith(\"\\\"\"))"
+      ]
+    ],
+    [
+      1076,
+      1,
+      [
+        "                textStr = textStr.Substring(1, textStr.Length - 2);",
+        "            }",
+        "",
+        "            if (float.TryParse(timeStr, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float timeMs))",
+        "            {",
+        "                UmaLyricsData lyricsData = new UmaLyricsData()"
+      ]
+    ],
+    [
+      1078,
+      8,
+      [
+        "                    time = timeMs / 1000f,",
+        "                    text = textStr",
+        "                };",
+        "                CurrentLyrics.Add(lyricsData);"
+      ]
+    ],
+    [
+      1088,
+      0,
+      [
+        "",
+        "        if (LiveViewerUI.Instance != null)",
+        "        {",
+        "            LiveViewerUI.Instance.CurrentLyrics = CurrentLyrics;",
+        "        }",
+        ""
+      ]
+    ]
+  ]
+}

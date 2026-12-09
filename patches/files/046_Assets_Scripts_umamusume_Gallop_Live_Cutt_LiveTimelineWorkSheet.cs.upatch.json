@@ -1,0 +1,68 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineWorkSheet.cs",
+  "base_sha256_lf": "05d4e516b466ad6f3cf8cd6d33616c5de7a14b904565b641fb987210b732eaa2",
+  "target_sha256_lf": "ecbdb3b42d14362e2f9a25782581c159899eae5a0b0cb7ee5b9b20578c623ff1",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      435,
+      0,
+      [
+        "        [SerializeField] public LiveTimelineKeyCameraLayerDataList cameraLayerKeys;",
+        "        [SerializeField] public List<LiveTimelineMultiCameraLayerData> multiCameraLayerKeys;"
+      ]
+    ],
+    [
+      468,
+      0,
+      [
+        "",
+        "        // Authored group control tracks: `CyalumeControlKeys` / `MobControlKeys` push a per-group",
+        "        // TRS into `_CyalumeGroupMatrix` / `_MobGroupMatrix`; `audienceList` drives the foreground",
+        "        // audience hands. The legacy lists above stay as a fallback for assets that author those",
+        "        // (pre-official) field names.",
+        "        [SerializeField] public List<LiveTimelineMobCyalumeControlOfficialData> CyalumeControlKeys;",
+        "        [SerializeField] public List<LiveTimelineMobCyalumeControlOfficialData> MobControlKeys;",
+        "        [SerializeField] public List<LiveTimelineAudienceData> audienceList;",
+        "",
+        "        // Authored cloth tracks. `charaWind` drives one wind track per formation slot (10 of 52 Live",
+        "        // 3D songs author it); `charaMotionNoiseKeys` carries the per-slot cloth gravity multiplier",
+        "        // together with the character-motion noise settings. Both are read-only here: the timeline",
+        "        // evaluates them into `CySpringController`, nothing writes them back.",
+        "        [SerializeField] public LiveTimelineCharaWindData charaWind;",
+        "        [SerializeField] public LiveTimelineKeyCharaMotionNoiseDataList charaMotionNoiseKeys;",
+        "",
+        "        [SerializeField] public List<LiveTimelinePostFilmData> postFilmList;",
+        "        [SerializeField] public List<LiveTimelinePostFilmData> multiCameraPostFilmList;",
+        "",
+        "        // Official post-film tracks: three stacked colour/vignette layers (`postFilmKeys`,",
+        "        // `postFilm2Keys`, `postFilm3Keys`) plus one track per MultiCamera bank. The legacy",
+        "        // `postFilmList` / `multiCameraPostFilmList` fields above are never written by official",
+        "        // assets and stay only as a fallback for older worksheets.",
+        "        [SerializeField] public LiveTimelineKeyPostFilmDataList postFilmKeys;",
+        "        [SerializeField] public LiveTimelineKeyPostFilmDataList postFilm2Keys;",
+        "        [SerializeField] public LiveTimelineKeyPostFilmDataList postFilm3Keys;",
+        "        [SerializeField] public List<LiveTimelineMultiCameraPostFilmData> postFilm1MultiCameraKeys;",
+        "        [SerializeField] public List<LiveTimelineMultiCameraPostFilmData> postFilm2MultiCameraKeys;",
+        "        [SerializeField] public List<LiveTimelineMultiCameraPostFilmData> postFilm3MultiCameraKeys;",
+        "",
+        "        // Authored stage renderer toggles (`rendererList`) and the song-wide fade colour",
+        "        // (`fadeKeys`): the renderer tracks drive `Renderer.enabled` of a named stage object and",
+        "        // the fade track drives one full-screen colour overlay.",
+        "        [SerializeField] public List<LiveTimelineRendererData> rendererList;",
+        "        [SerializeField] public LiveTimelineKeyFadeDataList fadeKeys;",
+        "",
+        "        // Authored per-prop tracks: `propsList` toggles renderers and owner-link behaviour,",
+        "        // `propsAttachList` names the joint each prop is bound to.",
+        "        [SerializeField] public List<LiveTimelinePropsData> propsList;",
+        "        [SerializeField] public List<LiveTimelinePropsAttachData> propsAttachList;",
+        "",
+        "        // Authored song VFX tracks: `effectList` names one particle/VFX prefab per track and",
+        "        // carries its play/stop, owner-anchor, offset and colour keys.",
+        "        [SerializeField] public List<LiveTimelineEffectData> effectList;"
+      ]
+    ]
+  ]
+}

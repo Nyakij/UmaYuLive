@@ -1,0 +1,67 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimelineDataList/LiveTimelineFormationOffsetData.cs",
+  "base_sha256_lf": "3034b51e3587c2c17ef8d36afa041668e9cb20a3e191a04dd71c7d30d13abd05",
+  "target_sha256_lf": "963d2f6fbf56151da4a6d0e5bebd26f53e9c60aa5cc4fa14a600ccfedbe9c18c",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      102,
+      1,
+      [
+        "        /// <summary>",
+        "        /// Formation-offset attribute bit that asks for a clean cloth reset when the key is applied.",
+        "        /// The value is the official key attribute; it shares the bit position with the facial-track",
+        "        /// meaning, because an attribute bit is interpreted by the track that owns the key.",
+        "        /// </summary>",
+        "        public const int ATTR_RESET_CLOTH = 65536;"
+      ]
+    ],
+    [
+      111,
+      0,
+      [
+        "            if (string.IsNullOrEmpty(ParentObjectName) || liveTimelineControl == null || liveTimelineControl.StageObjectMap == null)",
+        "            {",
+        "                _parentObjectTransform = null;",
+        "                return null;",
+        "            }",
+        ""
+      ]
+    ],
+    [
+      116,
+      1,
+      [
+        "            if (liveTimelineControl.StageObjectMap.TryGetValue(ParentObjectName, out GameObject gameObject) && gameObject != null)"
+      ]
+    ],
+    [
+      120,
+      0,
+      [
+        "            }",
+        "",
+        "            string cleanName = ParentObjectName.Replace(\"(Clone)\", \"\").Trim();",
+        "            if (liveTimelineControl.StageObjectMap.TryGetValue(cleanName, out gameObject) && gameObject != null)",
+        "            {",
+        "                _parentObjectTransform = gameObject.transform;",
+        "                return _parentObjectTransform;",
+        "            }",
+        "",
+        "            foreach (var kvp in liveTimelineControl.StageObjectMap)",
+        "            {",
+        "                if (kvp.Value != null)",
+        "                {",
+        "                    if (string.Equals(kvp.Key, ParentObjectName, System.StringComparison.OrdinalIgnoreCase) ||",
+        "                        string.Equals(kvp.Key, cleanName, System.StringComparison.OrdinalIgnoreCase))",
+        "                    {",
+        "                        _parentObjectTransform = kvp.Value.transform;",
+        "                        return _parentObjectTransform;",
+        "                    }",
+        "                }"
+      ]
+    ]
+  ]
+}

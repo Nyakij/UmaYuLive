@@ -1,0 +1,67 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/UmaDatabase/UmaDatabaseController.cs",
+  "base_sha256_lf": "0f48355feae44d59fb958cca0bef6c3dd90c716dff990ad73f1fd90de597e08a",
+  "target_sha256_lf": "be205fa6a01554c6e25cdf8a5b275750e49e43203579de4cd4135ca9a5ee7c63",
+  "target_bom": true,
+  "target_eol": "\n",
+  "ops": [
+    [
+      59,
+      0,
+      [
+        "    /// <summary>Last failure of <see cref=\"ReadRaceTable\"/>, or null after a successful read.</summary>",
+        "    public string LastRaceTableError { get; private set; }",
+        "",
+        "    /// <summary>Race tables the 3D race viewer may read (Plan 1 Phase 3B).</summary>",
+        "    private static readonly string[] RaceTables =",
+        "    {",
+        "        \"race\",",
+        "        \"race_course_set\",",
+        "        \"race_env_define\",",
+        "        \"race_fence_set\",",
+        "        \"race_track\",",
+        "        \"race_instance\",",
+        "        \"race_bgm\",",
+        "        \"race_bgm_pattern\",",
+        "        \"race_player_camera\"",
+        "    };"
+      ]
+    ],
+    [
+      572,
+      0,
+      [
+        "    /// <summary>",
+        "    /// Reads one whitelisted race table with a plain SELECT, so the race viewer can never",
+        "    /// modify the game install. Returns an empty list when the table or the database is",
+        "    /// unavailable, and never throws to the caller.",
+        "    /// </summary>",
+        "    public List<DataRow> ReadRaceTable(string table)",
+        "    {",
+        "        if (string.IsNullOrEmpty(table) || Array.IndexOf(RaceTables, table) < 0)",
+        "        {",
+        "            return new List<DataRow>();",
+        "        }",
+        "        if (masterDb == null)",
+        "        {",
+        "            LastRaceTableError = \"master database is not open\";",
+        "            return new List<DataRow>();",
+        "        }",
+        "",
+        "        try",
+        "        {",
+        "            return ReadMaster(masterDb, $\"SELECT * FROM \\\"{table}\\\"\");",
+        "        }",
+        "        catch (Exception ex)",
+        "        {",
+        "            LastRaceTableError = table + \": \" + ex.Message;",
+        "            Debug.LogWarning($\"[race] cannot read {table}: {ex.Message}\");",
+        "            return new List<DataRow>();",
+        "        }",
+        "    }",
+        ""
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/UmaViewerUI.cs",
+  "base_sha256_lf": "54ea501e168d484d6bd2bad53b89935ec76b39abcb15ec6183617b2fec6cd5e5",
+  "target_sha256_lf": "3fd91472cc77a2d26f47731a59e1eef98468545751b68897bb6817c766b060a7",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      143,
+      0,
+      [
+        "        if (UmaYuLiveBootstrap.IpcEnabled)",
+        "        {",
+        "            if (canvasScaler != null)",
+        "            {",
+        "                var canvas = canvasScaler.GetComponent<Canvas>();",
+        "                if (canvas != null) canvas.enabled = false;",
+        "                var raycaster = canvasScaler.GetComponent<GraphicRaycaster>();",
+        "                if (raycaster != null) raycaster.enabled = false;",
+        "            }",
+        "",
+        "            string[] legacyObjects = new string[] {",
+        "                \"BackgroundCanvas\",",
+        "                \"HandlesCanvas\",",
+        "                \"Background\",",
+        "                \"Title\",",
+        "                \"LoadingBG\"",
+        "            };",
+        "            foreach (var name in legacyObjects)",
+        "            {",
+        "                var go = GameObject.Find(name);",
+        "                if (go != null) go.SetActive(false);",
+        "            }",
+        "",
+        "            var allCanvases = FindObjectsOfType<Canvas>(true);",
+        "            foreach (var c in allCanvases)",
+        "            {",
+        "                if (c == null || c.gameObject == null) continue;",
+        "                string cName = c.gameObject.name;",
+        "                if (cName.Contains(\"Loading\") || cName.Contains(\"Progress\")) continue;",
+        "                if (cName == \"BackgroundCanvas\" || cName == \"HandlesCanvas\" || cName == \"Canvas\")",
+        "                {",
+        "                    c.enabled = false;",
+        "                    var gr = c.GetComponent<GraphicRaycaster>();",
+        "                    if (gr != null) gr.enabled = false;",
+        "                }",
+        "            }",
+        "        }"
+      ]
+    ],
+    [
+      160,
+      0,
+      [
+        "",
+        "        if (!UmaYuLiveBootstrap.IpcEnabled)",
+        "        {",
+        "            UmaYuLiveUi.ApplyToViewerUI(this);",
+        "        }"
+      ]
+    ],
+    [
+      1074,
+      0,
+      [
+        "        UmaYuLiveUi.RefreshViewerUI();"
+      ]
+    ],
+    [
+      1194,
+      0,
+      [
+        "        UmaYuLiveUi.RefreshViewerUI();"
+      ]
+    ],
+    [
+      1535,
+      0,
+      [
+        "        UmaYuLiveUi.RefreshViewerUI();"
+      ]
+    ]
+  ]
+}

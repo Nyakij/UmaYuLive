@@ -1,0 +1,18 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/umamusume/Gallop/Live/Cutt/LiveTimeLine/LiveTimelineKeyDataType.cs",
+  "base_sha256_lf": "34004903fbc27f67efc05615b387dc3b7d12fe714b7c377c10cbffa3ea3a9a49",
+  "target_sha256_lf": "2a8cbec13f2ac6bd3b97fa705574cdb4188007d0c51396c404280014abf4bcbb",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      120,
+      1,
+      [
+        "        TailMotion = 116,",
+        "        Max = 117"
+      ]
+    ]
+  ]
+}

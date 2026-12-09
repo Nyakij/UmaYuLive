@@ -1,0 +1,192 @@
+{
+  "format": "umayulive-upatch-v1",
+  "path": "Assets/Scripts/Audio/HcaWaveStream.cs",
+  "base_sha256_lf": "75ad026fd2024a7b3156ea21880b9b182e89b6010bf6558e5a53c08f20e23a0f",
+  "target_sha256_lf": "e2f93bd99160b7b8f2d89c53539279a3fa791d7ce9a4c4679d927444f3ea3894",
+  "target_bom": false,
+  "target_eol": "\n",
+  "ops": [
+    [
+      3,
+      1,
+      []
+    ],
+    [
+      5,
+      3,
+      [
+        "using UnityEngine;"
+      ]
+    ],
+    [
+      23,
+      0,
+      [
+        "        private int currentBlock = -1;"
+      ]
+    ],
+    [
+      45,
+      1,
+      [
+        "            currentBlock = -1;",
+        "            FillBuffer(samplePosition, false);"
+      ]
+    ],
+    [
+      76,
+      1,
+      [
+        "                    long bytePos = (samplePosition - Info1.EncoderDelay) * Info1.ChannelCount * sizeof(short);",
+        "                    if (bytePos >= 0 && bytePos < Length)",
+        "                    {",
+        "                        FillBuffer(samplePosition, true);",
+        "                    }"
+      ]
+    ],
+    [
+      92,
+      0,
+      [
+        "                int samplesToRead = count / Info1.ChannelCount / sizeof(short);"
+      ]
+    ],
+    [
+      93,
+      1,
+      [
+        "                for (int i = 0; i < samplesToRead; i++)"
+      ]
+    ],
+    [
+      98,
+      1,
+      [
+        "                        FillBuffer(samplePosition, true);"
+      ]
+    ],
+    [
+      100,
+      1,
+      [
+        "                    else if ((samplePosition - Info1.EncoderDelay) * Info1.ChannelCount * sizeof(short) >= Length)",
+        "                    {",
+        "                        break;",
+        "                    }"
+      ]
+    ],
+    [
+      102,
+      1,
+      [
+        "                    if (samplePosition % Info1.SamplesPerBlock == 0)",
+        "                    {",
+        "                        FillBuffer(samplePosition, false);",
+        "                    }",
+        "",
+        "                    int sampleIndexInBlock = (int)(samplePosition % Info1.SamplesPerBlock);"
+      ]
+    ],
+    [
+      107,
+      2,
+      [
+        "                        short sampleVal = SampleBuffer[j][sampleIndexInBlock];",
+        "                        buffer[offset + bufferOffset] = (byte)sampleVal;",
+        "                        buffer[offset + bufferOffset + 1] = (byte)(sampleVal >> 8);"
+      ]
+    ],
+    [
+      127,
+      1,
+      [
+        "        private void FillBuffer(long sample, bool isSeek)"
+      ]
+    ],
+    [
+      130,
+      0,
+      [
+        "            if (!isSeek && block == currentBlock)",
+        "            {",
+        "                return;",
+        "            }",
+        "            if (isSeek && block > 0 && block != currentBlock + 1)",
+        "            {",
+        "                FillBuffer(block - 1);",
+        "            }"
+      ]
+    ],
+    [
+      135,
+      1,
+      [
+        "            try",
+        "            {",
+        "                if (block >= 0)",
+        "                {",
+        "                    long targetPos = dataStart + (long)block * Info1.BlockSize;",
+        "                    if (targetPos < hcaFileStream.Length)",
+        "                    {",
+        "                        hcaFileStream.Position = targetPos;",
+        "                        byte[] blockBytes = hcaFileReader.ReadBytes(Info1.BlockSize);",
+        "                        if (blockBytes.Length == Info1.BlockSize)",
+        "                        {",
+        "                            Decoder.DecodeBlock(blockBytes);",
+        "                            Decoder.ReadSamples16(SampleBuffer);",
+        "                            currentBlock = block;",
+        "                            return;",
+        "                        }",
+        "                    }",
+        "                }"
+      ]
+    ],
+    [
+      137,
+      1,
+      [
+        "                ClearSampleBuffer();",
+        "                currentBlock = block;",
+        "            }",
+        "            catch (Exception ex)"
+      ]
+    ],
+    [
+      139,
+      6,
+      [
+        "                Debug.LogWarning($\"[HcaWaveStream] Decode error at block {block}: {ex.Message}\");",
+        "                ClearSampleBuffer();",
+        "                currentBlock = block;"
+      ]
+    ],
+    [
+      148,
+      4,
+      [
+        "        private void ClearSampleBuffer()",
+        "        {",
+        "            for (int ch = 0; ch < sampleBuffer.Length; ch++)",
+        "            {",
+        "                Array.Clear(sampleBuffer[ch], 0, sampleBuffer[ch].Length);",
+        "            }",
+        "        }"
+      ]
+    ],
+    [
+      153,
+      17,
+      [
+        "        protected override void Dispose(bool disposing)",
+        "        {",
+        "            if (disposing)",
+        "            {",
+        "                hcaFileReader?.Dispose();",
+        "                hcaFileStream?.Dispose();",
+        "            }",
+        "            base.Dispose(disposing);",
+        "        }"
+      ]
+    ]
+  ]
+}
